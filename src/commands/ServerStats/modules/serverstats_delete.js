@@ -18,7 +18,7 @@ export async function handleDelete(interaction, client) {
     }
 
     if (!interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) {
-        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need **Manage Channels** permission to delete counters.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Gestionar canales** para eliminar contadores.' }).catch(logger.error);
         return;
     }
 
@@ -26,7 +26,7 @@ export async function handleDelete(interaction, client) {
         const counters = await getServerCounters(client, guild.id);
 
         if (counters.length === 0) {
-            await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: 'No counters found to delete.' }).catch(logger.error);
+            await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: 'No se encontraron contadores para eliminar.' }).catch(logger.error);
             return;
         }
 
@@ -39,19 +39,19 @@ export async function handleDelete(interaction, client) {
         const channel = guild.channels.cache.get(counterToDelete.channelId);
 
         const embed = createEmbed({
-            title: "Delete Counter & Channel",
-            description: `Are you sure you want to delete this counter and its channel?\n\n**ID:** \`${counterToDelete.id}\`\n**Type:** ${getCounterTypeDisplay(counterToDelete.type)}\n**Channel:** ${channel || 'Deleted Channel'}\n\n **The channel will be permanently deleted!**`,
+            title: "Eliminar contador y canal",
+            description: `Are you sure you want to delete this counter and its channel?\n\n**ID:** \`${counterToDelete.id}\`\n**Tipo:** ${getCounterTypeDisplay(counterToDelete.type)}\n**Canal:** ${channel || 'Deleted Channel'}\n\n **The channel will be permanently deleted!**`,
             color: getColor('error')
         });
 
         const row = new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`counter-delete:confirm:${counterToDelete.id}:${interaction.user.id}`)
-                .setLabel("Confirm Delete")
+                .setLabel("Confirmar eliminación")
                 .setStyle(ButtonStyle.Danger),
             new ButtonBuilder()
                 .setCustomId(`counter-delete:cancel:${counterToDelete.id}:${interaction.user.id}`)
-                .setLabel("Cancel")
+                .setLabel("Cancelar")
                 .setStyle(ButtonStyle.Secondary)
         );
 
@@ -59,7 +59,7 @@ export async function handleDelete(interaction, client) {
 
     } catch (error) {
         logger.error("Error in handleDelete:", error);
-        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'An error occurred while fetching counters. Please try again.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Ocurrió un error al obtener los contadores. Inténtalo de nuevo.' }).catch(logger.error);
     }
 }
 
@@ -71,7 +71,7 @@ export const performDeletionByCounterId = wrapServiceBoundary(async function per
         throw createError(
             'Counter not found',
             ErrorTypes.USER_INPUT,
-            `Counter with ID \`${counterId}\` was not found.`,
+            `No se encontró el contador con ID \`${counterId}\`.`,
             { guildId: guild.id, counterId, operation: 'performDeletionByCounterId' }
         );
     }
@@ -83,7 +83,7 @@ export const performDeletionByCounterId = wrapServiceBoundary(async function per
         throw createError(
             'Counter delete failed',
             ErrorTypes.DATABASE,
-            'Failed to delete counter. Please try again.',
+            'No se pudo eliminar el contador. Inténtalo de nuevo.',
             { guildId: guild.id, counterId, operation: 'performDeletionByCounterId' }
         );
     }
@@ -100,21 +100,21 @@ export const performDeletionByCounterId = wrapServiceBoundary(async function per
         }
     }
 
-    let message = `✅ **Counter Deleted Successfully!**\n\n**ID:** \`${counter.id}\`\n**Type:** ${getCounterTypeDisplay(counter.type)}`;
+    let message = `✅ **¡Contador eliminado correctamente!**\n\n**ID:** \`${counter.id}\`\n**Tipo:** ${getCounterTypeDisplay(counter.type)}`;
 
     if (channelDeleted) {
-        message += `\n**Channel:** ${channel.name} (deleted)`;
+        message += `\n**Canal:** ${channel.name} (deleted)`;
     } else if (channel) {
-        message += `\n**Channel:** ${channel.name} (failed to delete)`;
+        message += `\n**Canal:** ${channel.name} (failed to delete)`;
     } else {
-        message += `\n**Channel:** Already deleted`;
+        message += `\n**Canal:** Already deleted`;
     }
 
     return { message };
 }, {
     service: 'serverstats',
     operation: 'performDeletionByCounterId',
-    userMessage: 'An error occurred while deleting the counter. Please try again.',
+    userMessage: 'Ocurrió un error al eliminar el contador. Inténtalo de nuevo.',
 });
 
 function getCounterTypeDisplay(type) {

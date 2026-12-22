@@ -8,7 +8,7 @@ import { replyUserError, ErrorTypes } from '../../../utils/errorHandler.js';
 export default {
     async execute(interaction, config, client) {
         if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
-            return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need **Manage Server** permissions to set the premium role.' });
+            return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Gestionar servidor** para establecer el rol prémium.' });
         }
 
         const role = interaction.options.getRole('role');
@@ -25,7 +25,7 @@ export default {
             });
         } catch (error) {
             logger.error('shop_config_setrole error:', error);
-            return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Could not save the guild configuration.' });
+            return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo guardar la configuración del servidor.' });
         }
     },
 };

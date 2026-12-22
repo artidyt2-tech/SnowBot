@@ -3,8 +3,8 @@
 import { logger } from './logger.js';
 
 const DEFAULT_TEMPLATES = {
-    welcome: 'Welcome {user} to {server}!',
-    goodbye: '{user.tag} has left the server.'
+    welcome: '¡Te damos la bienvenida, {user}, a {server}!',
+    goodbye: '{user.tag} ha abandonado el servidor.'
 };
 
 function replaceAll(message, token, value) {
@@ -42,8 +42,8 @@ export function formatWelcomeMessage(message, data) {
         '{user}': user?.toString?.() || 'User',
         '{user.mention}': user?.toString?.() || 'User',
         '{user.tag}': user?.tag || 'Unknown#0000',
-        '{user.username}': user?.username || 'Unknown',
-        '{username}': user?.username || 'Unknown',
+        '{user.username}': user?.username || 'Desconocido',
+        '{username}': user?.username || 'Desconocido',
         '{user.discriminator}': user?.discriminator || '0000',
         '{user.id}': user?.id || 'unknown',
         '{server}': guild?.name || 'Server',

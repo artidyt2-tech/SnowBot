@@ -23,8 +23,8 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Invalid Feedback Link')
-                        .setDescription('This feedback link appears to be malformed.')
+                        .setTitle('⚠️ Enlace de opinión no válido')
+                        .setDescription('El enlace de comentarios parece estar mal formado.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -43,8 +43,8 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Ticket Not Found')
-                        .setDescription('Could not find the ticket associated with this survey.')
+                        .setTitle('⚠️ No se encontró el ticket')
+                        .setDescription('No se encontró el ticket relacionado con esta encuesta.')
                         .setColor(getColor('error')),
                 ],
                 components: [],
@@ -56,8 +56,8 @@ export default {
             await interaction.reply({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('❌ Not Allowed')
-                        .setDescription('Only the ticket creator can submit feedback for this ticket.')
+                        .setTitle('❌ No tienes permiso')
+                        .setDescription('Solo quien creó el ticket puede enviar comentarios sobre él.')
                         .setColor(getColor('error')),
                 ],
                 ephemeral: true,
@@ -69,7 +69,7 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('✅ Already Submitted')
+                        .setTitle('✅ Ya se envió')
                         .setDescription(`You already rated this ticket **${STAR_LABELS[String(ticketData.feedback.rating)]}**.\nThank you for your feedback!`)
                         .setColor(getColor('success')),
                 ],
@@ -105,7 +105,7 @@ export default {
         }
 
         const thankYouEmbed = new EmbedBuilder()
-            .setTitle('✅ Thanks for your feedback!')
+            .setTitle('✅ ¡Gracias por tus comentarios!')
             .setDescription(`You rated your support experience **${ratingLabel}**.\n\nYour feedback has been recorded and helps us improve!`)
             .setColor(getColor('success'))
             .setFooter({ text: 'Thank you for using our support system.' })

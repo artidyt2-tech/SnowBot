@@ -12,6 +12,7 @@ import { getCommandPrefix, getBotMessage, isBotOwner, isCommandCategoryEnabled, 
 import { enforceAbuseProtection, formatCooldownDuration } from '../utils/abuseProtection.js';
 import { createEmbed } from '../utils/embeds.js';
 import { isCommandEnabled } from '../services/commandAccessService.js';
+import { getSnowSpecialReply } from '../utils/snowPersona.js';
 import {
   getCountingGameConfig,
   saveCountingGameConfig,
@@ -29,6 +30,14 @@ export default {
       if (message.author.bot || !message.guild) return;
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
+
+      // Snow only answers this one in-character question automatically.
+      // Keep it ahead of game handlers so a counting channel cannot swallow it.
+      const personaReply = getSnowSpecialReply(message.content);
+      if (personaReply && client.user && message.mentions.users.has(client.user.id)) {
+        await message.reply(personaReply).catch(() => {});
+        return;
+      }
 
       const countingProcessed = await handleCountingGame(message, client);
       if (countingProcessed) {
@@ -76,7 +85,7 @@ async function handlePrefixCommand(message, client) {
     if (isMaintenanceMode() && !isBotOwner(message.author.id)) {
       await message.channel.send({
         embeds: [createEmbed({
-          title: 'Maintenance Mode',
+          title: 'Modo de mantenimiento',
           description: getBotMessage('maintenanceMode'),
           color: 'warning',
         })],
@@ -87,7 +96,7 @@ async function handlePrefixCommand(message, client) {
     if (!isCommandCategoryEnabled(command.category)) {
       await message.channel.send({
         embeds: [createEmbed({
-          title: 'Feature Disabled',
+          title: 'Función desactivada',
           description: getBotMessage('commandDisabled'),
           color: 'error',
         })],
@@ -99,7 +108,7 @@ async function handlePrefixCommand(message, client) {
     if (!supportsPrefixExecution(command) || restriction.blocked) {
       if (restriction.blocked && restriction.reason) {
         const embed = createEmbed({
-          title: 'Slash Command Only',
+          title: 'Solo comando de barra',
           description: `${restriction.reason}\nUse \`/${resolvedCommandName}\` instead.`,
           color: 'info',
         });
@@ -110,8 +119,8 @@ async function handlePrefixCommand(message, client) {
 
     if (!(await isCommandEnabled(client, message.guild.id, resolvePrefixAccessKey(command.data, args), command.category))) {
       const embed = createEmbed({
-        title: 'Command Disabled',
-        description: 'This command has been disabled for this server.',
+        title: 'Comando desactivado',
+        description: 'Este comando está desactivado en este servidor.',
         color: 'error',
       });
       await message.channel.send({ embeds: [embed] }).catch(() => {});
@@ -130,8 +139,8 @@ async function handlePrefixCommand(message, client) {
     if (!abuseProtection.allowed) {
       const formattedCooldown = formatCooldownDuration(abuseProtection.remainingMs);
       const embed = createEmbed({
-        title: 'Command Cooldown',
-        description: `This command is on cooldown. Please wait ${formattedCooldown} before trying again.`,
+        title: 'Tiempo de espera del comando',
+        description: `Este comando está en espera. Espera ${formattedCooldown} antes de volver a intentarlo.`,
         color: 'error',
       });
       await message.channel.send({ embeds: [embed] }).catch(() => {});
@@ -166,7 +175,7 @@ async function handleCountingGame(message, client) {
         currentStreak: 0,
       });
 
-      const failureMessage = await message.channel.send(`❌ Count broken by <@${message.author.id}>. The sequence has been reset to **1**.`);
+      const failureMessage = await message.channel.send(`❌ <@${message.author.id}> rompió la cuenta. La secuencia volvió a **1**.`);
       setTimeout(() => {
         failureMessage.delete().catch(() => {});
       }, 10000);

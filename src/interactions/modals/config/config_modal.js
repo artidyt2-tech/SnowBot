@@ -104,7 +104,7 @@ export default {
             });
         } catch (error) {
             logger.error('Config modal handler error:', error);
-            await replyUserError(interaction, { type: ErrorTypes.CONFIGURATION, message: error.message || 'Please try again.' });
+            await replyUserError(interaction, { type: ErrorTypes.CONFIGURATION, message: error.message || 'Inténtalo de nuevo.' });
         }
     },
 };

@@ -97,19 +97,19 @@ function formatBigIntToBase(value, baseKey) {
 export default {
     data: new SlashCommandBuilder()
         .setName('baseconvert')
-        .setDescription('Convert numbers between different bases')
+        .setDescription('Convierte números entre distintas bases')
         .addStringOption(option =>
             option.setName('number')
-                .setDescription('The number to convert')
+                .setDescription('Número que quieres convertir')
                 .setRequired(true))
         .addStringOption(option =>
             option.setName('from')
-                .setDescription('Source base/format')
+                .setDescription('Base o formato de origen')
                 .setRequired(true)
                 .addChoices(...BASE_NAMES))
         .addStringOption(option =>
             option.setName('to')
-                .setDescription('Target base/format (default: all)')
+                .setDescription('Base o formato de destino (predeterminado: todos)')
                 .setRequired(false)
                 .addChoices(...BASE_NAMES)),
 
@@ -185,7 +185,7 @@ export default {
                 result = formatBigIntToBase(decimalValue, toBase);
 
                 const embed = successEmbed(
-                    '🔄 Base Conversion Result',
+                    '🔄 Resultado de conversión de base',
                     `**From ${fromName} (${fromBase}):** \`${fromPrefix}${cleanNumber}\`\n` +
                     `**To ${toName} (${toBase}):** \`${toPrefix}${result}\`\n` +
                     `**Decimal:** \`${decimalValue.toLocaleString()}\``
@@ -219,7 +219,7 @@ export default {
             }
 
             const embed = successEmbed(
-                '🔄 Base Conversion Results',
+                '🔄 Resultado de conversión de bases',
                 description
             );
             embed.setColor(getColor('primary'));

@@ -236,7 +236,7 @@ const NOTIFICATION_DEFAULT_TITLES = {
 
 export const USER_ERROR_TITLES = {
   validation: 'Invalid Input',
-  permission: 'Permission Denied',
+  permission: 'Permiso denegado',
   configuration: 'Configuration Error',
   database: 'Database Error',
   network: 'Network Error',

@@ -11,17 +11,17 @@ const SHOP_ITEMS = shopItems;
 export default {
     data: new SlashCommandBuilder()
         .setName('buy')
-        .setDescription('Buy an item from the shop')
+        .setDescription('Compra un artículo de la tienda')
         .addStringOption(option =>
             option
                 .setName('item_id')
-                .setDescription('ID of the item to buy')
+                .setDescription('ID del artículo que quieres comprar')
                 .setRequired(true)
         )
         .addIntegerOption(option =>
             option
                 .setName('quantity')
-                .setDescription('Quantity to buy (default: 1)')
+                .setDescription('Cantidad que quieres comprar (predeterminado: 1)')
                 .setRequired(false)
                 .setMinValue(1)
                 .setMaxValue(10)
@@ -65,7 +65,7 @@ export default {
 
             if (userData.wallet < totalCost) {
                 throw createError(
-                    "Insufficient funds",
+                    "Fondos insuficientes",
                     ErrorTypes.VALIDATION,
                     `You need **$${totalCost.toLocaleString()}** to purchase ${quantity}x **${item.name}**, but you only have **$${userData.wallet.toLocaleString()}** in cash.`,
                     { required: totalCost, current: userData.wallet, itemId, quantity }
@@ -150,7 +150,7 @@ export default {
                 "💰 Purchase Successful",
                 successDescription,
             ).addFields({
-                name: "New Balance",
+                name: "Nuevo saldo",
                 value: `$${userData.wallet.toLocaleString()}`,
                 inline: true,
             });

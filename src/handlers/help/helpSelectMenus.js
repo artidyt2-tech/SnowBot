@@ -32,13 +32,40 @@ const CATEGORY_ICONS = {
     Counter: "🔢",
     Tools: "🛠️",
     Search: "🔍",
-    "Reaction Roles": "🎭",
+    "Reaction roles": "🎭",
     Community: "👥",
     Birthday: "🎂",
     "Join To Create": "🔌",
     Verification: "✅",
     Config: "⚙️",
 };
+
+const CATEGORY_LABELS = {
+    Core: "General",
+    Moderation: "Moderación",
+    Economy: "Economía",
+    Music: "Música",
+    Fun: "Diversión",
+    Leveling: "Niveles",
+    Utility: "Utilidades",
+    Ticket: "Tickets",
+    Welcome: "Bienvenidas y despedidas",
+    Giveaway: "Sorteos",
+    Counter: "Contadores",
+    Tools: "Herramientas",
+    Search: "Búsqueda",
+    "Reaction roles": "Roles por reacción",
+    Community: "Comunidad",
+    Birthday: "Cumpleaños",
+    "Join To Create": "Únete para crear",
+    Verification: "Verificación",
+    "Server Stats": "Estadísticas del servidor",
+    Config: "Configuración",
+};
+
+function getCategoryLabel(category) {
+    return CATEGORY_LABELS[category] || category;
+}
 
 function formatCategoryName(rawCategory) {
     return rawCategory
@@ -122,6 +149,7 @@ function normalizeCommandData(command) {
 
 async function createCategoryCommandsMenu(category, client) {
     const categoryName = formatCategoryName(category);
+    const categoryLabel = getCategoryLabel(categoryName);
     const icon = CATEGORY_ICONS[categoryName] || "🔍";
 
     const categoryCommands = [];
@@ -145,7 +173,7 @@ async function createCategoryCommandsMenu(category, client) {
                 )
                     continue;
 
-                categoryCommands.push(...buildHelpEntries(command, categoryName));
+                categoryCommands.push(...buildHelpEntries(command, categoryLabel));
             }
         }
     } catch (error) {
@@ -170,10 +198,10 @@ async function createCategoryCommandsMenu(category, client) {
     }
 
     const embed = createEmbed({
-        title: `${icon} ${categoryName} Commands`,
+        title: `Comandos de ${icon} ${categoryLabel}`,
         description: categoryCommands.length > 0
-            ? `Click any command mention below to use it.`
-            : `No commands found in the **${categoryName}** category.`
+            ? `Haz clic en la mención de cualquier comando para usarlo.`
+            : `No se encontraron comandos en la categoría **${categoryLabel}**.`
     });
 
     if (categoryCommands.length > 0) {
@@ -190,7 +218,7 @@ async function createCategoryCommandsMenu(category, client) {
         const maxLength = 1000;
         if (commandMentions.length <= maxLength) {
             embed.addFields({
-                name: "Commands",
+                name: "Comandos",
                 value: commandMentions,
                 inline: false,
             });
@@ -211,7 +239,7 @@ async function createCategoryCommandsMenu(category, client) {
 
             chunks.forEach((chunk, index) => {
                 embed.addFields({
-                    name: `Commands (Part ${index + 1})`,
+                    name: `Comandos (parte ${index + 1})`,
                     value: chunk,
                     inline: false,
                 });
@@ -224,7 +252,7 @@ async function createCategoryCommandsMenu(category, client) {
 
     const backButton = createButton(
         BACK_BUTTON_ID,
-        "Back",
+        "Volver",
         "primary",
         "⬅️",
         false,
@@ -275,8 +303,9 @@ export async function createAllCommandsMenu(page = 1, client) {
                         continue;
 
                     const categoryName = formatCategoryName(category);
+                    const categoryLabel = getCategoryLabel(categoryName);
 
-                    allCommands.push(...buildHelpEntries(command, categoryName));
+                    allCommands.push(...buildHelpEntries(command, categoryLabel));
                 }
             }
         } catch (error) {
@@ -307,8 +336,8 @@ export async function createAllCommandsMenu(page = 1, client) {
     const pageCommands = allCommands.slice(startIndex, endIndex);
 
     const embed = createEmbed({
-        title: "📋 All Commands",
-        description: `Browse every available command in one list. Use the page buttons below to move through the full set.`
+        title: "📋 Todos los comandos",
+        description: `Consulta todos los comandos disponibles en una sola lista. Usa los botones de página para recorrerlos.`
     });
 
     embed.setFooter({ text: FOOTER_TEXT });
@@ -334,7 +363,7 @@ export async function createAllCommandsMenu(page = 1, client) {
             if (!chunk) continue;
 
             embed.addFields({
-                name: i === 0 ? `Commands (Page ${page})` : "Commands (cont.)",
+                name: i === 0 ? `Comandos (página ${page})` : "Comandos (continuación)",
                 value: chunk,
                 inline: columnCount > 1,
             });
@@ -354,7 +383,7 @@ export async function createAllCommandsMenu(page = 1, client) {
 
     const backButton = createButton(
         BACK_BUTTON_ID,
-        "Back",
+        "Volver",
         "primary",
         "⬅️",
         false,

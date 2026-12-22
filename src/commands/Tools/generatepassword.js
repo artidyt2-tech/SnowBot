@@ -8,24 +8,24 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('generatepassword')
-        .setDescription('Generate a strong, random password')
+        .setDescription('Genera una contraseña aleatoria y segura')
         .addIntegerOption(option =>
             option.setName('length')
-                .setDescription('Password length (default: 16, max: 50)')
+                .setDescription('Longitud de la contraseña (predeterminado: 16, máximo: 50)')
                 .setMinValue(8)
                 .setMaxValue(50)
                 .setRequired(false))
         .addBooleanOption(option =>
             option.setName('uppercase')
-                .setDescription('Include uppercase letters (A-Z)')
+                .setDescription('Incluir letras mayúsculas (A-Z)')
                 .setRequired(false))
         .addBooleanOption(option =>
             option.setName('numbers')
-                .setDescription('Include numbers (0-9)')
+                .setDescription('Incluir números (0-9)')
                 .setRequired(false))
         .addBooleanOption(option =>
             option.setName('symbols')
-                .setDescription('Include symbols (!@#$%^&*)')
+                .setDescription('Incluir símbolos (!@#$%^&*)')
                 .setRequired(false)),
 
     async execute(interaction) {
@@ -114,7 +114,7 @@ export default {
         if (hasSymbol) score *= 1.3;
 
         if (score > 80) {
-            strength = 'Very Strong';
+            strength = 'Muy segura';
             strengthEmoji = '🟢';
             strengthColor = getColor('success');
         } else if (score > 60) {
@@ -132,7 +132,7 @@ export default {
         }
 
         const embed = successEmbed(
-            '🔑 Generated Password',
+            '🔑 Contraseña generada',
             `**Password:** ||\`${password}\`||\n` +
             `**Length:** ${password.length} characters\n` +
             `**Strength:** ${strengthEmoji} ${strength}\n` +

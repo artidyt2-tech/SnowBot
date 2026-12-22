@@ -1,59 +1,58 @@
-TitanBot Roadmap / Structure Overview
+Resumen de estructura y hoja de ruta de SnowBot
 
-Goal
-- Keep this as a practical map of the codebase.
-- Show main folders and important files only (not every file).
+Objetivo
+- Mantener un mapa práctico del código fuente.
+- Mostrar las carpetas principales y los archivos importantes, no todos los archivos.
 
-Root
-- index.js                    -> process entry point
-- package.json                -> scripts, dependencies, project metadata
-- README.md                   -> setup and usage docs
-- SECURITY.md                 -> security policy
-- scripts/                    -> utility/maintenance scripts (backup, restore, migrate)
-- logs/                       -> runtime log output
-- src/                        -> main bot application code
-- tests/                      -> unit tests (run via npm test)
+Raíz
+- index.js                    -> punto de entrada del proceso
+- package.json                -> scripts, dependencias y metadatos del proyecto
+- README.md                   -> documentación de instalación y uso
+- SECURITY.md                 -> política de seguridad
+- scripts/                    -> scripts de mantenimiento y utilidades (copias, restauración y migraciones)
+- logs/                       -> registros generados durante la ejecución
+- src/                        -> código principal de la aplicación del bot
 
-src/
-- app.js                      -> creates client, initializes systems, starts web server
+a src/
+- app.js                      -> crea el cliente, inicializa sistemas e inicia el servidor web
 
-- commands/                   -> slash command categories by feature
-  - Core/                     -> help, ping, stats, uptime, invite
-  - Community/                -> application management + dashboards
-  - Logging/                  -> audit logging + event management
+- commands/                   -> categorías de comandos de barra organizadas por función
+  - Core/                     -> ayuda, ping, estadísticas, tiempo activo e invitación
+  - Community/                -> gestión de solicitudes y paneles
+  - Logging/                  -> registros de auditoría y gestión de eventos
     - modules/logging_dashboard.js
     - modules/logging_setchannel.js
-  - Ticket/                   -> support ticket system + dashboard
-  - ServerStats/              -> server stats channel system
-  - Economy/                  -> economy system
-  - Moderation/               -> moderation/admin commands
-  - Verification/             -> member verification flow
-  - JoinToCreate/             -> dynamic voice channel creation
-  - Reaction_roles/           -> automatic role assignment
+  - Ticket/                   -> sistema de tickets de soporte y panel de administración
+  - ServerStats/              -> sistema de canales con estadísticas del servidor
+  - Economy/                  -> sistema de economía
+  - Moderation/               -> comandos de moderación y administración
+  - Verification/             -> flujo de verificación de miembros
+  - JoinToCreate/             -> creación dinámica de canales de voz
+  - Reaction_roles/            -> asignación automática de roles
   - Birthday/, Fun/, Giveaway/, Leveling/, Search/, Tools/, Utility/, Welcome/
 
-- config/                     -> centralized configuration modules
-- events/                     -> Discord event listeners
-- handlers/                   -> interaction routing and component handlers
-  - commandLoader.js          -> loads slash commands at startup
-  - events.js                 -> Discord event listener registration
-  - interactions.js           -> button/select/modal router
+- config/                     -> módulos de configuración centralizados
+- events/                     -> controladores de eventos de Discord
+- handlers/                   -> enrutamiento de interacciones y componentes
+  - commandLoader.js          -> carga los comandos de barra al iniciar
+  - events.js                 -> registra los controladores de eventos de Discord
+  - interactions.js            -> enrutador de botones, menús y modales
   - ticketButtons.js, reactionRoles.js, etc.
 
-- interactions/               -> button, modal, and select menu handlers
-- services/                   -> business logic + data operations
-- utils/                      -> shared helpers
-  - database.js               -> facade re-exporting database modules
-  - database/wrapper.js       -> DatabaseWrapper, get/set helpers
-  - database/keys.js          -> Redis-style key builders
-  - database/tickets.js       -> ticket persistence + guild ticket stats
-  - panelStatus.js            -> shared panel message detection
+- interactions/               -> controladores de botones, modales y menús de selección
+- services/                   -> lógica de negocio y operaciones con datos
+- utils/                      -> utilidades compartidas
+  - database.js               -> fachada que reexporta los módulos de base de datos
+  - database/wrapper.js       -> DatabaseWrapper y funciones get/set
+  - database/keys.js          -> constructores de claves estilo Redis
+  - database/tickets.js       -> persistencia de tickets y estadísticas por servidor
+  - panelStatus.js            -> detección compartida del estado de los paneles
   - errorHandler.js, logger.js, embeds.js, etc.
 
-Database
-- PostgreSQL (primary) with in-memory fallback for development
-- Graceful degradation when PostgreSQL is unavailable
+Base de datos
+- PostgreSQL como almacenamiento principal, con alternativa en memoria.
+- Degradación controlada cuando PostgreSQL no está disponible.
 
-Notes
-- Modular by feature area: commands -> handlers -> services -> utils
-- bot.js is the single source of truth for embed theming/colors and core bot config
+Notas
+- Arquitectura modular por función: commands -> handlers -> services -> utils.
+- bot.js es la única fuente de verdad para la apariencia de los embeds, los colores y la configuración principal del bot.

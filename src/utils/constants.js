@@ -73,7 +73,7 @@ export const DEFAULTS = {
 export const ERROR_DEFAULTS = {
     INVALID_INPUT: 'Invalid input provided',
     DATABASE_ERROR: 'Database operation failed',
-    NOT_FOUND: 'Not found',
+    NOT_FOUND: 'No encontrado',
     INSUFFICIENT_PERMISSIONS: 'Insufficient permissions',
     INVALID_FORMAT: 'Invalid format'
 };

@@ -13,8 +13,8 @@ export default {
         if (next5.length === 0) {
             const embed = new EmbedBuilder()
                 .setColor(0xFF0000)
-                .setTitle('No Birthdays Found')
-                .setDescription('No birthdays have been set up in this server yet. Use `/birthday set` to add birthdays!');
+                .setTitle('No se encontraron cumpleaños')
+                .setDescription('Todavía no se han configurado cumpleaños en este servidor. ¡Usa `/birthday set` para añadirlos!');
             return await InteractionHelper.safeEditReply(interaction, {
                 embeds: [embed]
             });
@@ -42,14 +42,18 @@ export default {
         if (displayIndex === 0) {
             const embed = new EmbedBuilder()
                 .setColor(0xFF0000)
-                .setTitle('No Upcoming Birthdays')
-                .setDescription('No upcoming birthdays found for current server members.');
+                .setTitle('No hay próximos cumpleaños')
+                .setDescription('No se encontraron próximos cumpleaños entre los miembros actuales del servidor.');
             return await InteractionHelper.safeEditReply(interaction, {
                 embeds: [embed]
             });
         }
 
-        let birthdayList = `🎂 **Next 5 Upcoming Birthdays**\n\nHere are the next 5 birthdays in ${interaction.guild.name}:\n\n`;
+        let birthdayList = `🎂 **Próximos 5 cumpleaños**
+
+Estos son los próximos 5 cumpleaños en ${interaction.guild.name}:
+
+`;
         displayIndex = 0;
         for (const birthday of next5) {
             const member = await interaction.guild.members.fetch(birthday.userId).catch(() => null);
@@ -67,14 +71,19 @@ export default {
                 timeUntil = `In ${birthday.daysUntil} day${birthday.daysUntil > 1 ? 's' : ''}`;
             }
 
-            birthdayList += `${displayIndex}. **${member.displayName}**\n<@${birthday.userId}>\n📅 **Date:** ${birthday.monthName} ${birthday.day}\n⏰ **Time:** ${timeUntil}\n\n`;
+            birthdayList += `${displayIndex}. **${member.displayName}**
+<@${birthday.userId}>
+📅 **Fecha:** ${birthday.monthName} ${birthday.day}
+⏰ **Hora:** ${timeUntil}
+
+`;
         }
 
         birthdayList += `Use /birthday set to add your birthday!`;
 
         const embed = new EmbedBuilder()
             .setColor(0x00FF00)
-            .setTitle('Next 5 Upcoming Birthdays')
+            .setTitle('Próximos 5 cumpleaños')
             .setDescription(birthdayList);
 
         await InteractionHelper.safeEditReply(interaction, {

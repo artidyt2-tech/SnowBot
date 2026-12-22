@@ -521,7 +521,7 @@ export async function checkVerificationCooldown(userId, guildId, cooldownMs = de
         throw createError(
             "User on verification cooldown",
             ErrorTypes.RATE_LIMIT,
-            `Please wait ${Math.ceil(remaining / 1000)} seconds before verifying again.`,
+            `Espera ${Math.ceil(remaining / 1000)} segundos antes de volver a verificarte.`,
             { userId, guildId, cooldownRemaining: remaining }
         );
     }
@@ -561,16 +561,16 @@ async function sendAutoVerifyNotification(member, role, guild) {
         const { createEmbed } = await import('../utils/embeds.js');
         
         const embed = createEmbed({
-            title: "🎉 Welcome to the Server!",
-            description: `You have been automatically verified in **${guild.name}**!`,
+            title: "🎉 ¡Te damos la bienvenida al servidor!",
+            description: `¡Se te verificó automáticamente en **${guild.name}**!`,
             fields: [
                 {
-                    name: "✅ Role Assigned",
-                    value: `You now have the ${role} role!`,
+                    name: "✅ Rol asignado",
+                    value: `¡Ahora tienes el rol ${role}!`,
                     inline: false
                 },
                 {
-                    name: "📖 What's Next?",
+                    name: "📖 ¿Qué sigue?",
                     value: "You now have access to all server channels and features. Welcome!",
                     inline: false
                 }
@@ -665,7 +665,7 @@ export function validateAutoVerifyCriteria(criteria, accountAgeDays) {
             throw createError(
                 "Invalid account age days",
                 ErrorTypes.VALIDATION,
-                `Account age must be between ${minAutoVerifyAccountAgeDays} and ${maxAutoVerifyAccountAgeDays} days.`,
+                `La antigüedad de la cuenta debe estar entre ${minAutoVerifyAccountAgeDays} y ${maxAutoVerifyAccountAgeDays} días.`,
                 { accountAgeDays, minAutoVerifyAccountAgeDays, maxAutoVerifyAccountAgeDays }
             );
         }

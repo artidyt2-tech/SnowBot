@@ -16,9 +16,9 @@ export default {
       if (oldMessage.content === newMessage.content) return;
 
       const metaLines = [
-        formatLogLine('Channel', newMessage.channel ? `${newMessage.channel.name} ${newMessage.channel.toString()}` : 'Unknown'),
+        formatLogLine('Canal', newMessage.channel ? `${newMessage.channel.name} ${newMessage.channel.toString()}` : 'Desconocido'),
         formatLogLine('Message ID', `\`${newMessage.id}\``),
-        formatLogLine('Message author', newMessage.author ? newMessage.author.toString() : 'Unknown'),
+        formatLogLine('Message author', newMessage.author ? newMessage.author.toString() : 'Desconocido'),
         formatLogLine('Message created', `<t:${Math.floor(newMessage.createdTimestamp / 1000)}:R>`),
       ];
 

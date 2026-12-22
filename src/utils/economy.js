@@ -175,32 +175,32 @@ export function getCrimeOutcome() {
         {
             success: true,
             amount: Math.floor(Math.random() * 200) + 50,
-            message: 'You successfully robbed a bank and got away with {amount}!' 
+            message: '¡Asaltaste un banco y escapaste con {amount}!' 
         },
         {
             success: true,
             amount: Math.floor(Math.random() * 100) + 20,
-            message: 'You pickpocketed someone and stole {amount}!' 
+            message: '¡Le robaste {amount} a alguien del bolsillo!' 
         },
         {
             success: true,
             amount: Math.floor(Math.random() * 150) + 30,
-            message: 'You hacked into a bank account and transferred {amount} to yourself!' 
+            message: '¡Hackeaste una cuenta bancaria y transferiste {amount} a la tuya!' 
         },
         {
             success: false,
             fine: Math.floor(Math.random() * 100) + 50,
-            message: 'You got caught and had to pay a fine of {fine}!' 
+            message: '¡Te atraparon y tuviste que pagar una multa de {fine}!' 
         },
         {
             success: false,
             fine: Math.floor(Math.random() * 150) + 50,
-            message: 'The police caught you! You paid {fine} to get out of jail.' 
+            message: '¡La policía te atrapó! Pagaste {fine} para salir de la cárcel.' 
         },
         {
             success: false,
             fine: 0,
-            message: 'Your attempt failed, but you managed to escape!' 
+            message: 'Tu intento falló, pero lograste escapar.' 
         }
     ];
     
@@ -212,7 +212,7 @@ export function getRobOutcome(targetBalance) {
         return {
             success: false,
             amount: 0,
-            message: 'The target has no money to steal!'
+            message: 'Tu objetivo no tiene dinero que puedas robar.'
         };
     }
     
@@ -249,9 +249,9 @@ export const addMoney = wrapServiceBoundary(async function addMoney(client, guil
     const validAmount = validateNumber(amount, 'amount');
     if (validAmount === null || validAmount <= 0) {
         throw createError(
-            'Invalid amount',
+            'Cantidad no válida',
             ErrorTypes.VALIDATION,
-            'Amount must be a positive number.',
+            'La cantidad debe ser un número positivo.',
             { guildId, userId, amount, operation: 'addMoney' }
         );
     }
@@ -298,9 +298,9 @@ export const removeMoney = wrapServiceBoundary(async function removeMoney(client
     const validAmount = validateNumber(amount, 'amount');
     if (validAmount === null || validAmount <= 0) {
         throw createError(
-            'Invalid amount',
+            'Cantidad no válida',
             ErrorTypes.VALIDATION,
-            'Amount must be a positive number.',
+            'La cantidad debe ser un número positivo.',
             { guildId, userId, amount, operation: 'removeMoney' }
         );
     }
@@ -381,14 +381,14 @@ export function getShopInventory() {
             name: 'Bank Loan',
             emoji: '🏦',
             price: 5000,
-            description: 'Increases your bank capacity by 50,000!',
+            description: 'Aumenta la capacidad de tu banco en 50 000.',
             type: 'upgrade',
             effect: 'bank_capacity',
             value: 50000
         },
         {
             id: 'lottery_ticket',
-            name: 'Lottery Ticket',
+            name: 'Boleto de lotería',
             emoji: '🎫',
             price: 100,
             description: 'A chance to win big!',

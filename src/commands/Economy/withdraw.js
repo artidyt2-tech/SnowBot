@@ -7,11 +7,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('withdraw')
-        .setDescription('Withdraw money from your bank to your wallet')
+        .setDescription('Retira dinero del banco a tu cartera')
         .addIntegerOption(option =>
             option
                 .setName('amount')
-                .setDescription('Amount to withdraw')
+                .setDescription('Cantidad que quieres retirar')
                 .setRequired(true)
                 .setMinValue(1)
         ),
@@ -27,9 +27,9 @@ export default {
             
             if (!userData) {
                 throw createError(
-                    "Failed to load economy data",
+                    "No se pudieron cargar los datos de economía",
                     ErrorTypes.DATABASE,
-                    "Failed to load your economy data. Please try again later.",
+                    "No se pudieron cargar tus datos de economía. Inténtalo de nuevo más tarde.",
                     { userId, guildId }
                 );
             }
@@ -69,12 +69,12 @@ export default {
             )
                 .addFields(
                     {
-                        name: "New Cash Balance",
+                        name: "Nuevo saldo de efectivo",
                         value: `$${userData.wallet.toLocaleString()}`,
                         inline: true,
                     },
                     {
-                        name: "New Bank Balance",
+                        name: "Nuevo saldo bancario",
                         value: `$${userData.bank.toLocaleString()}`,
                         inline: true,
                     },

@@ -11,7 +11,7 @@ function createControlButtons(countdownId, isPaused = false) {
             .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
             .setCustomId(`countdown_cancel:${countdownId}`)
-            .setLabel("❌ Cancel")
+            .setLabel("❌ Cancelar")
             .setStyle(ButtonStyle.Danger),
     );
 }
@@ -36,7 +36,7 @@ function startCountdown(countdownId, countdownData, activeCountdowns) {
         countdownData.interval = null;
     }
 
-    logger.info(`Countdown started: ${countdownData.title} (${countdownData.remainingTime / 1000}s remaining)`);
+    logger.info(`Cuenta regresiva iniciada: ${countdownData.title} (quedan ${countdownData.remainingTime / 1000} s)`);
 
     countdownData.interval = setInterval(async () => {
         try {
@@ -51,7 +51,7 @@ function startCountdown(countdownId, countdownData, activeCountdowns) {
 
                 const embed = successEmbed(
                     `⏱️ ${countdownData.title}`,
-                    `Time remaining: **${formatTime(Math.ceil(remaining / 1000))}**`,
+                    `Tiempo restante: **${formatTime(Math.ceil(remaining / 1000))}**`,
                 );
 
                 try {
@@ -73,7 +73,7 @@ function startCountdown(countdownId, countdownData, activeCountdowns) {
                 clearInterval(countdownData.interval);
 
                 const finishedEmbed = successEmbed(
-                    `⏱️ ${countdownData.title} (Finished!)`,
+                    `⏱️ ${countdownData.title} (¡Terminado!)`,
                     "⏰ Time's up!",
                 );
 
@@ -108,14 +108,14 @@ async function countdownButtonHandler(interaction, client, args) {
         const countdownData = activeCountdowns.get(countdownId);
         if (!countdownData) {
             return await interaction.reply({
-                content: "This countdown has expired or was cancelled.",
+                content: "Esta cuenta regresiva caducó o fue cancelada.",
                 flags: ["Ephemeral"],
             });
         }
 
         if (!interaction.member.permissions.has(PermissionFlagsBits.ManageMessages)) {
             return await interaction.reply({
-                content: 'You need the "Manage Messages" permission to control countdowns.',
+                content: 'Necesitas el permiso "Gestionar mensajes" para controlar cuentas regresivas.',
                 flags: ["Ephemeral"],
             });
         }
@@ -159,7 +159,7 @@ async function countdownButtonHandler(interaction, client, args) {
                 clearInterval(countdownData.interval);
 
                 const embed = successEmbed(
-                    `⏱️ ${countdownData.title} (Cancelled)`,
+                    `⏱️ ${countdownData.title} (Cancelado)`,
                     "The countdown was cancelled.",
                 );
 
@@ -180,7 +180,7 @@ async function countdownButtonHandler(interaction, client, args) {
         logger.error('Countdown button handler error:', error);
         try {
             if (!interaction.replied && !interaction.deferred) {
-                await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'An error occurred controlling the countdown.' });
+                await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Ocurrió un error al controlar la cuenta regresiva.' });
             }
         } catch (err) {
             logger.error('Failed to send error message:', err);

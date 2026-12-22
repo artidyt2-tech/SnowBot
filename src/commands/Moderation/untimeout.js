@@ -8,11 +8,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("untimeout")
-        .setDescription("Remove timeout from a user")
+        .setDescription("Quita el tiempo de espera a un usuario")
         .addUserOption((option) =>
             option
                 .setName("target")
-                .setDescription("User to untimeout")
+                .setDescription("Usuario al que quieres quitarle el tiempo de espera")
                 .setRequired(true),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers),
@@ -34,7 +34,7 @@ export default {
 
         if (!targetUser) {
             throw new TitanBotError(
-                'Missing target user',
+                'Falta indicar el usuario objetivo',
                 ErrorTypes.USER_INPUT,
                 'You must specify a user to untimeout.',
                 { subtype: 'invalid_user' },
@@ -43,7 +43,7 @@ export default {
 
         if (!member) {
             throw new TitanBotError(
-                "Target not found",
+                "No se encontró al objetivo",
                 ErrorTypes.USER_INPUT,
                 "The target user is not currently in this server.",
             );

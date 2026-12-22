@@ -8,7 +8,7 @@ import { getEconomyPrefix } from '../../utils/database.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("eleaderboard")
-        .setDescription("View the server's top 10 richest users.")
+        .setDescription("Muestra a los 10 usuarios más ricos del servidor.")
         .setDMPermission(false),
 
     execute: withErrorHandling(async (interaction, config, client) => {

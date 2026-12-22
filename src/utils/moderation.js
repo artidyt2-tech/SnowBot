@@ -38,7 +38,7 @@ function buildModerationLogData(event) {
     const reason = event.reason.length > 900
       ? `${event.reason.substring(0, 897)}...`
       : event.reason;
-    lines.push(formatLogLine('Reason', reason));
+    lines.push(formatLogLine('Motivo', reason));
   }
   if (event.duration) {
     lines.push(formatLogLine('Duration', event.duration));

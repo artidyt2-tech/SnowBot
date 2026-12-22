@@ -8,14 +8,14 @@ import { InteractionHelper } from '../../../utils/interactionHelper.js';
 export default {
     async execute(interaction, config, client) {
         const category = interaction.options.getChannel('category');
-        const nameTemplate = interaction.options.getString('channel_name') || "{username}'s Room";
+        const nameTemplate = interaction.options.getString('channel_name') || "Sala de {username}";
         const userLimit = interaction.options.getInteger('user_limit') || 0;
         const bitrate = interaction.options.getInteger('bitrate') || 64;
         const guildId = interaction.guild.id;
 
         try {
             const triggerChannel = await interaction.guild.channels.create({
-                name: 'Join to Create',
+                name: 'Únete para crear',
                 type: ChannelType.GuildVoice,
                 parent: category?.id,
                 userLimit: userLimit,
@@ -37,7 +37,9 @@ export default {
 
             const embed = successEmbed(
                 '✅ Join to Create Setup Complete',
-                `Created trigger channel: ${triggerChannel}\n\n` +
+                `Canal activador creado: ${triggerChannel}
+
+` +
                 `**Settings:**\n` +
                 `• Temporary Channel Name Template: \`${nameTemplate}\`\n` +
                 `• User Limit: ${userLimit === 0 ? 'No limit' : userLimit + ' users'}\n` +

@@ -58,7 +58,7 @@ export default {
         if (!ticketData) {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [buildEmbed(
-                    '⚠️ Ticket Not Found',
+                    '⚠️ No se encontró el ticket',
                     'Could not find the ticket associated with this feedback.',
                     getColor('error'),
                 )],
@@ -69,8 +69,8 @@ export default {
         if (interaction.user.id !== ticketData.userId) {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [buildEmbed(
-                    '❌ Not Allowed',
-                    'Only the ticket creator can submit feedback for this ticket.',
+                    '❌ No tienes permiso',
+                    'Solo quien creó el ticket puede enviar comentarios sobre él.',
                     getColor('error'),
                 )],
             });

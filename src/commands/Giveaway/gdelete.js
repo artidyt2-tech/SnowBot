@@ -10,12 +10,12 @@ export default {
     data: new SlashCommandBuilder()
         .setName("gdelete")
         .setDescription(
-            "Deletes a giveaway message and removes it from the database.",
+            "Elimina el mensaje de un sorteo y lo borra de la base de datos.",
         )
         .addStringOption((option) =>
             option
                 .setName("messageid")
-                .setDescription("The message ID of the giveaway to delete.")
+                .setDescription("ID del mensaje del sorteo que quieres eliminar.")
                 .setRequired(true),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
@@ -25,7 +25,7 @@ export default {
             throw new TitanBotError(
                 'Giveaway command used outside guild',
                 ErrorTypes.VALIDATION,
-                'This command can only be used in a server.',
+                'Este comando solo se puede usar dentro de un servidor.',
                 { userId: interaction.user.id }
             );
         }
@@ -45,9 +45,9 @@ export default {
 
         if (!messageId || !/^\d+$/.test(messageId)) {
             throw new TitanBotError(
-                'Invalid message ID format',
+                'El formato del ID del mensaje no es válido',
                 ErrorTypes.VALIDATION,
-                'Please provide a valid message ID.',
+                'Proporciona un ID de mensaje válido.',
                 { providedId: messageId }
             );
         }
@@ -161,7 +161,7 @@ export default {
                     fields: [
                         {
                             name: 'Prize',
-                            value: giveaway.prize || 'Unknown',
+                            value: giveaway.prize || 'Desconocido',
                             inline: true
                         },
                         {

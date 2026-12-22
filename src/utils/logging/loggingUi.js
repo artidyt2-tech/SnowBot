@@ -50,7 +50,7 @@ export const DASHBOARD_CATEGORY_LABELS = {
   role: 'Roles',
   member: 'Members',
   leveling: 'Leveling',
-  reactionrole: 'Reaction Roles',
+  reactionrole: 'Roles por reacción',
   giveaway: 'Giveaways',
   counter: 'Counters',
   application: 'Applications',
@@ -60,7 +60,7 @@ export const DASHBOARD_CATEGORY_LABELS = {
 function createBackButton() {
   return new ButtonBuilder()
     .setCustomId('log_dash_back')
-    .setLabel('Back to Dashboard')
+    .setLabel('Volver al panel')
     .setStyle(ButtonStyle.Secondary);
 }
 
@@ -92,43 +92,43 @@ export function createLoggingMainMenuSelect() {
   return new ActionRowBuilder().addComponents(
     new StringSelectMenuBuilder()
       .setCustomId('log_dash_menu')
-      .setPlaceholder('Choose a setting to configure…')
+      .setPlaceholder('Elige un ajuste para configurar…')
       .addOptions(
         new StringSelectMenuOptionBuilder()
-          .setLabel('Set Audit Log Channel')
+          .setLabel('Configurar canal de registros de auditoría')
           .setDescription('Moderation, messages, members, roles, etc.')
           .setValue('set:audit')
           .setEmoji('🧾'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Set Applications Channel')
-          .setDescription('New applications and review updates')
+          .setLabel('Configurar canal de solicitudes')
+          .setDescription('Solicitudes nuevas y actualizaciones de revisión')
           .setValue('set:applications')
           .setEmoji('📝'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Set Reports Channel')
-          .setDescription('User reports filed via /report')
+          .setLabel('Configurar canal de reportes')
+          .setDescription('Reportes enviados por usuarios mediante /report')
           .setValue('set:reports')
           .setEmoji('🚨'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Clear Audit Channel')
+          .setLabel('Quitar canal de auditoría')
           .setValue('clear:audit')
           .setEmoji('🗑️'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Clear Applications Channel')
+          .setLabel('Quitar canal de solicitudes')
           .setValue('clear:applications')
           .setEmoji('🗑️'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Clear Reports Channel')
+          .setLabel('Quitar canal de reportes')
           .setValue('clear:reports')
           .setEmoji('🗑️'),
         new StringSelectMenuOptionBuilder()
           .setLabel('Event Categories')
-          .setDescription('Toggle which log types are sent')
+          .setDescription('Selecciona qué tipos de eventos se registran')
           .setValue('view:categories')
           .setEmoji('📋'),
         new StringSelectMenuOptionBuilder()
-          .setLabel('Manage Ignore Filters')
-          .setDescription('Skip logs from specific users or channels')
+          .setLabel('Administrar filtros de exclusión')
+          .setDescription('Omitir registros de usuarios o canales específicos')
           .setValue('view:filters')
           .setEmoji('🔇'),
       ),
@@ -179,15 +179,15 @@ export function createLoggingFilterComponents() {
       createBackButton(),
       new ButtonBuilder()
         .setCustomId('log_dash_add_filter:user')
-        .setLabel('Add User Filter')
+        .setLabel('Añadir filtro de usuario')
         .setStyle(ButtonStyle.Primary),
       new ButtonBuilder()
         .setCustomId('log_dash_add_filter:channel')
-        .setLabel('Add Channel Filter')
+        .setLabel('Añadir filtro de canal')
         .setStyle(ButtonStyle.Primary),
       new ButtonBuilder()
         .setCustomId('log_dash_remove_filter')
-        .setLabel('Remove Filter')
+        .setLabel('Quitar filtro')
         .setStyle(ButtonStyle.Danger),
     ),
   ];

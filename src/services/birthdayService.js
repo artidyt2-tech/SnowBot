@@ -345,7 +345,7 @@ export async function checkBirthdays(client) {
         await channel.send({
           embeds: [{
             title: '🎉 Happy Birthday! 🎂',
-            description: `A very happy birthday to ${mentionList}! Wishing you an amazing day! 🎈`,
+            description: `¡Feliz cumpleaños, ${mentionList}! ¡Que tengas un día increíble! 🎈`,
             color: 0xff69b4,
             footer: { text: 'Birthday Bot' },
             timestamp: new Date()

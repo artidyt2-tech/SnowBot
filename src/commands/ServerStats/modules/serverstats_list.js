@@ -17,7 +17,7 @@ export async function handleList(interaction, client) {
     }
 
     if (!interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) {
-        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need **Manage Channels** permission to view counters.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Gestionar canales** para ver los contadores.' }).catch(logger.error);
         return;
     }
 
@@ -45,13 +45,13 @@ export async function handleList(interaction, client) {
 
         if (validCounters.length === 0) {
             const embed = createEmbed({
-                title: "Server Counters",
-                description: "No counters have been set up for this server yet.\n\nUse `/serverstats create` to set up your first counter!",
+                title: "Contadores del servidor",
+                description: "Todavía no hay contadores configurados en este servidor.\n\nUsa `/serverstats create` para crear el primero.",
                 color: getColor('warning')
             });
 
             embed.addFields({
-                name: "**Available Counter Types**",
+                name: "**Tipos de contador disponibles**",
                 value: "**Members + Bots** - Total server members\n **Members Only** - Human members only\n **Bots Only** - Bot members only",
                 inline: false
             });
@@ -63,7 +63,7 @@ export async function handleList(interaction, client) {
             });
 
             embed.setFooter({ 
-                text: "Counter System • Automatic updates every 15 minutes" 
+                text: "Sistema de contadores • Actualización automática cada 15 minutos" 
             });
 
             await InteractionHelper.safeEditReply(interaction, { embeds: [embed] }).catch(logger.error);
@@ -72,7 +72,7 @@ export async function handleList(interaction, client) {
 
         const embed = createEmbed({
             title: `Server Counters (${validCounters.length})`,
-            description: "Here are all the active counters for this server.\n\nCounters automatically update every 15 minutes.",
+            description: "Estos son todos los contadores activos del servidor.\n\nLos contadores se actualizan automáticamente cada 15 minutos.",
             color: getColor('info')
         });
 
@@ -91,7 +91,7 @@ export async function handleList(interaction, client) {
             
             embed.addFields({
                 name: `${getCounterTypeEmoji(counter.type)} Counter #${i + 1} - ${channel.name}`,
-                value: `**ID:** \`${counter.id}\`\n**Type:** ${getCounterTypeDisplay(counter.type)}\n**Channel:** ${channel}\n**Current Count:** ${currentCount}\n**Status:** ${status}\n**Created:** ${new Date(counter.createdAt).toLocaleDateString()}`,
+                value: `**ID:** \`${counter.id}\`\n**Tipo:** ${getCounterTypeDisplay(counter.type)}\n**Canal:** ${channel}\n**Conteo actual:** ${currentCount}\n**Estado:** ${status}\n**Creado:** ${new Date(counter.createdAt).toLocaleDateString()}`,
                 inline: false
             });
         }
@@ -112,7 +112,7 @@ export async function handleList(interaction, client) {
         });
 
         embed.setFooter({ 
-            text: "Counter System • Automatic updates every 15 minutes" 
+            text: "Sistema de contadores • Actualización automática cada 15 minutos" 
         });
         embed.setTimestamp();
 
@@ -120,7 +120,7 @@ export async function handleList(interaction, client) {
 
     } catch (error) {
         logger.error("Error displaying counters:", error);
-        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'An error occurred while fetching counters. Please try again.' }).catch(logger.error);
+        await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Ocurrió un error al obtener los contadores. Inténtalo de nuevo.' }).catch(logger.error);
     }
 }
 

@@ -9,11 +9,11 @@ const EMBED_DESCRIPTION_LIMIT = 4096;
 export default {
     data: new SlashCommandBuilder()
     .setName("fight")
-    .setDescription("Starts a simulated 1v1 text-based battle.")
+    .setDescription("Inicia una batalla simulada 1 contra 1 por texto.")
     .addUserOption((option) =>
       option
         .setName("opponent")
-        .setDescription("The user to fight.")
+        .setDescription("Usuario contra el que quieres luchar.")
         .setRequired(true),
     ),
   category: 'Fun',
@@ -35,7 +35,7 @@ export default {
     if (opponent.bot) {
       const embed = warningEmbed(
         "⚔️ Invalid Opponent",
-        "You can't fight bots! Challenge a real person instead."
+        "¡No puedes pelear contra bots! Reta a una persona de verdad."
       );
       return await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });
     }

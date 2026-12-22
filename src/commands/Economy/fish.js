@@ -32,7 +32,7 @@ const CATCH_MESSAGES = [
 export default {
     data: new SlashCommandBuilder()
         .setName('fish')
-        .setDescription('Go fishing to catch fish and earn money'),
+        .setDescription('Ve a pescar para conseguir peces y ganar dinero'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
         const deferred = await InteractionHelper.safeDefer(interaction);
@@ -109,13 +109,13 @@ export default {
             };
 
             const embed = createEmbed({
-                title: 'Fishing Success!',
+                title: '¡Pesca exitosa!',
                 description: `${catchMessage}\n\nYou caught a **${fishCaught.emoji} ${fishCaught.name}**! You sold it for **$${finalEarned.toLocaleString()}**!${multiplierMessage}`,
                 color: rarityColors[fishCaught.rarity]
             })
                 .addFields(
                     {
-                        name: "New Cash Balance",
+                        name: "Nuevo saldo de efectivo",
                         value: `$${userData.wallet.toLocaleString()}`,
                         inline: true,
                     },

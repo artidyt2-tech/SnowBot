@@ -8,11 +8,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('balance')
-        .setDescription("Check your or someone else's balance")
+        .setDescription("Consulta tu saldo o el de otra persona")
         .addUserOption(option =>
             option
                 .setName('user')
-                .setDescription('User to check balance for')
+                .setDescription('Usuario cuyo saldo quieres consultar')
                 .setRequired(false)
         ),
 
@@ -42,7 +42,7 @@ export default {
 
         if (!userData) {
             throw createError(
-                "Failed to load economy data",
+                "No se pudieron cargar los datos de economía",
                 ErrorTypes.DATABASE,
                 "Failed to load economy data. Please try again later.",
                 { userId: targetUser.id, guildId }
@@ -76,7 +76,7 @@ export default {
                     }
                 )
                 .setFooter({
-                    text: `Requested by ${interaction.user.tag}`,
+                    text: `Solicitado por ${interaction.user.tag}`,
                     iconURL: interaction.user.displayAvatarURL(),
                 });
 

@@ -14,11 +14,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("greroll")
-        .setDescription("Rerolls the winner(s) for an ended giveaway.")
+        .setDescription("Vuelve a sortear a los ganadores de un sorteo terminado.")
         .addStringOption((option) =>
             option
                 .setName("messageid")
-                .setDescription("The message ID of the ended giveaway.")
+                .setDescription("ID del mensaje del sorteo terminado.")
                 .setRequired(true),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
@@ -28,7 +28,7 @@ export default {
             throw new TitanBotError(
                 'Giveaway command used outside guild',
                 ErrorTypes.VALIDATION,
-                'This command can only be used in a server.',
+                'Este comando solo se puede usar dentro de un servidor.',
                 { userId: interaction.user.id }
             );
         }
@@ -37,7 +37,7 @@ export default {
             throw new TitanBotError(
                 'User lacks ManageGuild permission',
                 ErrorTypes.PERMISSION,
-                "You need the 'Manage Server' permission to reroll a giveaway.",
+                "Necesitas el permiso **Administrar servidor** para volver a sortear al ganador.",
                 { userId: interaction.user.id, guildId: interaction.guildId }
             );
         }
@@ -48,9 +48,9 @@ export default {
 
         if (!messageId || !/^\d+$/.test(messageId)) {
             throw new TitanBotError(
-                'Invalid message ID format',
+                'El formato del ID del mensaje no es válido',
                 ErrorTypes.VALIDATION,
-                'Please provide a valid message ID.',
+                'Proporciona un ID de mensaje válido.',
                 { providedId: messageId }
             );
         }
@@ -182,7 +182,7 @@ export default {
                                 inline: true
                             },
                             {
-                                name: 'New Winners',
+                                name: 'Nuevos ganadores',
                                 value: winnerMentions,
                                 inline: false
                             },
@@ -219,7 +219,7 @@ export default {
         const newRow = createGiveawayButtons(true);
 
         await message.edit({
-            content: "🔄 **GIVEAWAY REROLLED** 🔄",
+            content: "🔄 **NUEVO SORTEO DE GANADORES** 🔄",
             embeds: [newEmbed],
             components: [newRow],
         });
@@ -260,7 +260,7 @@ export default {
                             inline: true
                         },
                         {
-                            name: 'New Winners',
+                            name: 'Nuevos ganadores',
                             value: winnerMentions,
                             inline: false
                         },

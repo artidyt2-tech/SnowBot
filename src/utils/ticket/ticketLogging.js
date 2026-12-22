@@ -98,20 +98,20 @@ function getLogChannelForEventType(config, eventType) {
 }
 
 const TICKET_EVENT_STYLES = {
-  open: { color: 0x5865F2, title: 'Ticket Created' },
-  close: { color: 0xED4245, title: 'Ticket Closed' },
-  delete: { color: 0x8b0000, title: 'Ticket Deleted' },
-  claim: { color: 0x5865F2, title: 'Ticket Claimed' },
-  unclaim: { color: 0xFAA61A, title: 'Ticket Unclaimed' },
-  priority: { color: 0x9b59b6, title: 'Priority Updated' },
-  transcript: { color: 0x57F287, title: 'Transcript Generated' },
-  feedback: { color: 0x57F287, title: 'Feedback Received' },
+  open: { color: 0x5865F2, title: 'Ticket creado' },
+  close: { color: 0xED4245, title: 'Ticket cerrado' },
+  delete: { color: 0x8b0000, title: 'Ticket eliminado' },
+  claim: { color: 0x5865F2, title: 'Ticket reclamado' },
+  unclaim: { color: 0xFAA61A, title: 'Ticket sin reclamar' },
+  priority: { color: 0x9b59b6, title: 'Prioridad actualizada' },
+  transcript: { color: 0x57F287, title: 'Transcripción generada' },
+  feedback: { color: 0x57F287, title: 'Opinión recibida' },
 };
 
 async function createTicketLogEmbed(guild, event) {
-  const style = TICKET_EVENT_STYLES[event.type] || { color: 0x95a5a6, title: 'Ticket Event' };
+  const style = TICKET_EVENT_STYLES[event.type] || { color: 0x95a5a6, title: 'Evento de ticket' };
   const ticketNumber = event.ticketNumber || event.ticketId;
-  const ticketRef = ticketNumber ? `#${ticketNumber}` : 'Unknown';
+  const ticketRef = ticketNumber ? `#${ticketNumber}` : 'Desconocido';
   const channelMention = event.ticketId ? `<#${event.ticketId}>` : null;
   const executorMention = event.executorId ? `<@${event.executorId}>` : null;
   const userMention = event.userId ? `<@${event.userId}>` : null;
@@ -126,13 +126,13 @@ async function createTicketLogEmbed(guild, event) {
       author = await resolveUserAuthor(guild.client, event.userId);
       inlineFields = [
         { name: 'Ticket', value: ticketRef, inline: true },
-        { name: 'Creator', value: userMention || 'Unknown', inline: true },
+        { name: 'Creator', value: userMention || 'Desconocido', inline: true },
       ];
       if (channelMention) {
-        inlineFields.push({ name: 'Channel', value: channelMention, inline: true });
+        inlineFields.push({ name: 'Canal', value: channelMention, inline: true });
       }
       if (event.reason) {
-        fields.push({ name: 'Reason', value: String(event.reason).slice(0, 1024), inline: false });
+        fields.push({ name: 'Motivo', value: String(event.reason).slice(0, 1024), inline: false });
       }
       break;
 
@@ -140,13 +140,13 @@ async function createTicketLogEmbed(guild, event) {
       author = await resolveUserAuthor(guild.client, event.executorId);
       inlineFields = [
         { name: 'Ticket', value: ticketRef, inline: true },
-        { name: 'Closed by', value: executorMention || 'Unknown', inline: true },
+        { name: 'Cerrado por', value: executorMention || 'Desconocido', inline: true },
       ];
       if (channelMention) {
-        inlineFields.push({ name: 'Channel', value: channelMention, inline: true });
+        inlineFields.push({ name: 'Canal', value: channelMention, inline: true });
       }
       if (event.reason) {
-        fields.push({ name: 'Reason', value: String(event.reason).slice(0, 1024), inline: false });
+        fields.push({ name: 'Motivo', value: String(event.reason).slice(0, 1024), inline: false });
       }
       break;
 
@@ -154,7 +154,7 @@ async function createTicketLogEmbed(guild, event) {
       author = await resolveUserAuthor(guild.client, event.executorId);
       inlineFields = [
         { name: 'Ticket', value: ticketRef, inline: true },
-        { name: 'Deleted by', value: executorMention || 'Unknown', inline: true },
+        { name: 'Deleted by', value: executorMention || 'Desconocido', inline: true },
       ];
       break;
 
@@ -165,7 +165,7 @@ async function createTicketLogEmbed(guild, event) {
         { name: 'Ticket', value: ticketRef, inline: true },
         {
           name: event.type === 'claim' ? 'Claimed by' : 'Unclaimed by',
-          value: executorMention || 'Unknown',
+          value: executorMention || 'Desconocido',
           inline: true,
         },
       ];
@@ -175,12 +175,12 @@ async function createTicketLogEmbed(guild, event) {
       const priorityEmojis = { none: '⚪', low: '🔵', medium: '🟢', high: '🟡', urgent: '🔴' };
       const priorityLabel = event.priority
         ? `${priorityEmojis[event.priority] || '⚪'} ${event.priority.charAt(0).toUpperCase()}${event.priority.slice(1)}`
-        : 'Unknown';
+        : 'Desconocido';
       author = await resolveUserAuthor(guild.client, event.executorId);
       inlineFields = [
         { name: 'Ticket', value: ticketRef, inline: true },
         { name: 'Priority', value: priorityLabel, inline: true },
-        { name: 'Updated by', value: executorMention || 'Unknown', inline: true },
+        { name: 'Updated by', value: executorMention || 'Desconocido', inline: true },
       ];
       break;
     }
@@ -188,7 +188,7 @@ async function createTicketLogEmbed(guild, event) {
     case 'transcript':
       inlineFields = [
         { name: 'Ticket', value: ticketRef, inline: true },
-        { name: 'Creator', value: userMention || 'Unknown', inline: true },
+        { name: 'Creator', value: userMention || 'Desconocido', inline: true },
       ];
       if (event.metadata?.messageCount) {
         inlineFields.push({ name: 'Messages', value: String(event.metadata.messageCount), inline: true });

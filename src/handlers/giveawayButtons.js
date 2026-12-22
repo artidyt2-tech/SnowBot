@@ -23,7 +23,7 @@ export const giveawayJoinHandler = {
         try {
             
             if (isUserRateLimited(interaction.user.id, interaction.message.id)) {
-                return replyUserError(interaction, { type: ErrorTypes.RATE_LIMIT, message: 'Please wait a moment before interacting with this giveaway again.' });
+                return replyUserError(interaction, { type: ErrorTypes.RATE_LIMIT, message: 'Espera un momento antes de volver a interactuar con este sorteo.' });
             }
 
             await recordUserInteraction(interaction.user.id, interaction.message.id);
@@ -35,9 +35,9 @@ export const giveawayJoinHandler = {
 
                 if (!giveaway) {
                     throw new TitanBotError(
-                        'Giveaway not found in database',
+                        'No se encontró el sorteo en la base de datos',
                         ErrorTypes.VALIDATION,
-                        'This giveaway is no longer active.',
+                        'Este sorteo ya no está activo.',
                         { messageId: interaction.message.id, guildId: interaction.guildId }
                     );
                 }
@@ -46,14 +46,14 @@ export const giveawayJoinHandler = {
                 const endedByFlag = giveaway.ended || giveaway.isEnded;
 
                 if (endedByTime || endedByFlag) {
-                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'This giveaway has already ended.' });
+                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Este sorteo ya terminó.' });
                 }
 
                 const participants = giveaway.participants || [];
                 const userId = interaction.user.id;
 
                 if (participants.includes(userId)) {
-                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'You have already entered this giveaway! 🎉' });
+                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: '¡Ya participaste en este sorteo! 🎉' });
                 }
 
                 participants.push(userId);
@@ -74,8 +74,8 @@ export const giveawayJoinHandler = {
                 await interaction.reply({
                     embeds: [
                         successEmbed(
-                            'Success! You have entered the giveaway! 🎉',
-                            `Good luck! There are now ${participants.length} entry/entries.`
+                            '¡Listo! Ya estás participando en el sorteo. 🎉',
+                            `¡Mucha suerte! Ahora hay ${participants.length} participación(es).`
                         )
                     ],
                     flags: MessageFlags.Ephemeral
@@ -101,13 +101,13 @@ export const giveawayEndHandler = {
                 throw new TitanBotError(
                     'Button used outside guild',
                     ErrorTypes.VALIDATION,
-                    'This button can only be used in a server.',
+                    'Este botón solo se puede usar dentro de un servidor.',
                     { userId: interaction.user.id }
                 );
             }
 
             if (!interaction.member.permissions.has(PermissionFlagsBits.ManageGuild)) {
-                return replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need the \'Manage Server\' permission to end a giveaway.' });
+                return replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Administrar servidor** para terminar un sorteo.' });
             }
 
             const guildGiveaways = await getGuildGiveaways(client, interaction.guildId);
@@ -115,9 +115,9 @@ export const giveawayEndHandler = {
 
             if (!giveaway) {
                 throw new TitanBotError(
-                    'Giveaway not found in database',
+                    'No se encontró el sorteo en la base de datos',
                     ErrorTypes.VALIDATION,
-                    'This giveaway is no longer active.',
+                    'Este sorteo ya no está activo.',
                     { messageId: interaction.message.id, guildId: interaction.guildId }
                 );
             }
@@ -126,7 +126,7 @@ export const giveawayEndHandler = {
                 throw new TitanBotError(
                     'Giveaway already ended',
                     ErrorTypes.VALIDATION,
-                    'This giveaway has already ended.',
+                    'Este sorteo ya terminó.',
                     { messageId: interaction.message.id }
                 );
             }
@@ -148,7 +148,7 @@ export const giveawayEndHandler = {
             const updatedRow = createGiveawayButtons(true);
 
             await interaction.message.edit({
-                content: '🎉 **GIVEAWAY ENDED** 🎉',
+                content: '🎉 **SORTEO TERMINADO** 🎉',
                 embeds: [updatedEmbed],
                 components: [updatedRow]
             });
@@ -172,7 +172,7 @@ export const giveawayEndHandler = {
                                 name: '🏆 Winners',
                                 value: winners.length > 0 
                                     ? winners.map(id => `<@${id}>`).join(', ')
-                                    : 'No valid entries',
+                                    : 'No hay participaciones válidas',
                                 inline: false
                             },
                             {
@@ -190,8 +190,8 @@ export const giveawayEndHandler = {
             await interaction.reply({
                 embeds: [
                     successEmbed(
-                        `Giveaway Ended ✅`,
-                        `The giveaway has been ended and ${winners.length} winner(s) have been selected!`
+                        `Sorteo terminado ✅`,
+                        `¡El sorteo terminó y se seleccionaron ${winners.length} ganador(es)!`
                     )
                 ],
                 flags: MessageFlags.Ephemeral
@@ -217,13 +217,13 @@ export const giveawayRerollHandler = {
                 throw new TitanBotError(
                     'Button used outside guild',
                     ErrorTypes.VALIDATION,
-                    'This button can only be used in a server.',
+                    'Este botón solo se puede usar dentro de un servidor.',
                     { userId: interaction.user.id }
                 );
             }
 
             if (!interaction.member.permissions.has(PermissionFlagsBits.ManageGuild)) {
-                return replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need the \'Manage Server\' permission to reroll a giveaway.' });
+                return replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Administrar servidor** para volver a sortear al ganador.' });
             }
 
             const guildGiveaways = await getGuildGiveaways(client, interaction.guildId);
@@ -231,9 +231,9 @@ export const giveawayRerollHandler = {
 
             if (!giveaway) {
                 throw new TitanBotError(
-                    'Giveaway not found in database',
+                    'No se encontró el sorteo en la base de datos',
                     ErrorTypes.VALIDATION,
-                    'This giveaway is no longer active.',
+                    'Este sorteo ya no está activo.',
                     { messageId: interaction.message.id, guildId: interaction.guildId }
                 );
             }
@@ -242,7 +242,7 @@ export const giveawayRerollHandler = {
                 throw new TitanBotError(
                     'Giveaway still active',
                     ErrorTypes.VALIDATION,
-                    'This giveaway has not ended yet. Please end it first.',
+                    'Este sorteo todavía no termina. Primero tienes que cerrarlo.',
                     { messageId: interaction.message.id }
                 );
             }
@@ -251,9 +251,9 @@ export const giveawayRerollHandler = {
             
             if (participants.length === 0) {
                 throw new TitanBotError(
-                    'No participants to reroll',
+                    'No hay participantes para volver a sortear',
                     ErrorTypes.VALIDATION,
-                    'There are no entries to reroll from.',
+                    'No hay participaciones entre las que elegir un nuevo ganador.',
                     { messageId: interaction.message.id }
                 );
             }
@@ -272,7 +272,7 @@ export const giveawayRerollHandler = {
             const updatedRow = createGiveawayButtons(true);
 
             await interaction.message.edit({
-                content: '🔄 **GIVEAWAY REROLLED** 🔄',
+                content: '🔄 **NUEVO SORTEO DE GANADORES** 🔄',
                 embeds: [updatedEmbed],
                 components: [updatedRow]
             });
@@ -293,7 +293,7 @@ export const giveawayRerollHandler = {
                                 inline: true
                             },
                             {
-                                name: '🏆 New Winners',
+                                name: '🏆 Nuevos ganadores',
                                 value: newWinners.map(id => `<@${id}>`).join(', '),
                                 inline: false
                             },
@@ -313,7 +313,7 @@ export const giveawayRerollHandler = {
                 embeds: [
                     successEmbed(
                         'Giveaway Rerolled ✅',
-                        `New winner(s) have been selected!`
+                        `¡Se seleccionaron nuevos ganadores!`
                     )
                 ],
                 flags: MessageFlags.Ephemeral
@@ -338,7 +338,7 @@ export const giveawayViewHandler = {
                 throw new TitanBotError(
                     'Button used outside guild',
                     ErrorTypes.VALIDATION,
-                    'This button can only be used in a server.',
+                    'Este botón solo se puede usar dentro de un servidor.',
                     { userId: interaction.user.id }
                 );
             }
@@ -348,26 +348,26 @@ export const giveawayViewHandler = {
 
             if (!giveaway) {
                 throw new TitanBotError(
-                    'Giveaway not found in database',
+                    'No se encontró el sorteo en la base de datos',
                     ErrorTypes.VALIDATION,
-                    'This giveaway could not be found.',
+                    'No se pudo encontrar este sorteo.',
                     { messageId: interaction.message.id, guildId: interaction.guildId }
                 );
             }
 
             if (!giveaway.ended && !giveaway.isEnded && !isGiveawayEnded(giveaway)) {
-                return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'This giveaway has not ended yet, so winners are not available.' });
+                return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Este sorteo aún no termina, así que todavía no hay ganadores disponibles.' });
             }
 
             const winnerIds = Array.isArray(giveaway.winnerIds) ? giveaway.winnerIds : [];
             const winnerMentions = winnerIds.length > 0
                 ? winnerIds.map(id => `<@${id}>`).join(', ')
-                : 'No valid winners were selected for this giveaway.';
+                : 'No se pudieron seleccionar ganadores válidos para este sorteo.';
 
             await interaction.reply({
                 embeds: [
                     successEmbed(
-                        `Winners for ${giveaway.prize || 'this giveaway'} 🎉`,
+                        `Ganadores de ${giveaway.prize || 'this giveaway'} 🎉`,
                         winnerMentions
                     )
                 ],

@@ -10,6 +10,81 @@ const __dirname = path.dirname(__filename);
 const MAX_COMMANDS = 100;
 const COMMAND_COUNT_WARN_THRESHOLD = 90;
 
+
+// Discord keeps the canonical command IDs in English for compatibility, but
+// exposes Spanish (Latin America) names in clients configured with es-419.
+const SPANISH_COMMAND_NAMES = Object.freeze({
+    'app-admin': 'solicitudes',
+    autorole: 'roles_automaticos', avatar: 'avatar', balance: 'saldo',
+    baseconvert: 'convertir_base', beg: 'pedir_dinero', birthday: 'cumpleanos',
+    buy: 'comprar', calculate: 'calcular', claim: 'reclamar', close: 'cerrar',
+    countdown: 'cuenta_regresiva', crime: 'delito', daily: 'diario', deposit: 'depositar',
+    eleaderboard: 'top_economia', embedbuilder: 'editor_embed', fish: 'pescar',
+    gamble: 'apostar', gcreate: 'crear_sorteo', gdelete: 'eliminar_sorteo',
+    gend: 'finalizar_sorteo', generatepassword: 'generar_contrasena',
+    goodbye: 'despedida', greet: 'bienvenida', greroll: 'volver_a_sortear',
+    help: 'ayuda', hexcolor: 'color_hex', inventory: 'inventario', join: 'entrar',
+    logging: 'registros', mine: 'minar', nowplaying: 'reproduciendo', pay: 'pagar',
+    ping: 'ping', play: 'reproducir', poll: 'encuesta', randomuser: 'usuario_aleatorio',
+    rob: 'robar', search: 'buscar', serverinfo: 'info_servidor',
+    serverstats: 'estadisticas_servidor', shop: 'tienda', 'shop-config': 'configurar_tienda',
+    slut: 'trabajo_nocturno', stats: 'estadisticas', support: 'soporte', time: 'hora',
+    unixtime: 'tiempo_unix', uptime: 'tiempo_activo', userinfo: 'info_usuario',
+    verification: 'verificacion', verify: 'verificar', weather: 'clima',
+    wipedata: 'borrar_datos', withdraw: 'retirar', work: 'trabajar',
+    apply: 'postular', ban: 'banear', cases: 'casos', commands: 'comandos',
+    configwizard: 'asistente_config', count: 'contar', dm: 'mensaje_privado',
+    economy: 'economia', fight: 'pelear', firstmsg: 'primer_mensaje', flip: 'moneda',
+    jointocreate: 'crear_voz', kick: 'expulsar', leaderboard: 'clasificacion',
+    level: 'niveles', leveladd: 'sumar_niveles', levelremove: 'quitar_niveles',
+    levelset: 'establecer_nivel', lock: 'bloquear', massban: 'banear_masivo',
+    masskick: 'expulsar_masivo', pregunta: 'pregunta', priority: 'prioridad',
+    purge: 'limpiar', rank: 'rango', report: 'reportar', roll: 'tirar_dado',
+    say: 'decir', shorten: 'acortar_url', ticket: 'tickets', timeout: 'silenciar',
+    todo: 'tareas', unban: 'quitar_baneo', unlock: 'desbloquear',
+    untimeout: 'quitar_silencio', usernotes: 'notas_usuario', warn: 'advertir',
+    warnings: 'advertencias', setup: 'configurar', dashboard: 'panel', list: 'lista',
+    add: 'agregar', remove: 'quitar', clear: 'borrar', create: 'crear',
+    delete: 'eliminar', complete: 'completar', user: 'usuario', target: 'objetivo',
+    reason: 'motivo', channel: 'canal', role: 'rol', amount: 'cantidad',
+    duration: 'duracion', message: 'mensaje', question: 'pregunta', text: 'texto',
+    title: 'titulo', description: 'descripcion', name: 'nombre', day: 'dia',
+    month: 'mes', days: 'dias', limit: 'limite', status: 'estado', type: 'tipo',
+    date: 'fecha', time: 'hora', timezone: 'zona_horaria', value: 'valor',
+    users: 'usuarios', members: 'miembros', roles: 'roles', category: 'categoria',
+    category_id: 'id_categoria', channel_name: 'nombre_canal', channel_type: 'tipo_canal',
+    counter_id: 'id_contador', item_id: 'id_articulo', quantity: 'cantidad',
+    anonymous: 'anonimo', application: 'solicitud', button_label: 'texto_boton',
+    button_text: 'texto_boton', closed_category: 'categoria_cerrados', dm_on_close: 'dm_al_cerrar',
+    delete_days: 'dias_eliminar', messageid: 'id_mensaje', panel_channel: 'canal_panel',
+    panel_message: 'mensaje_panel', max_tickets_per_user: 'max_tickets_usuario',
+    staff_role: 'rol_equipo', trigger_channel: 'canal_activador', user_limit: 'limite_usuarios',
+    verified_role: 'rol_verificado', verification_channel: 'canal_verificacion',
+    xp_cooldown: 'espera_xp', xp_max: 'xp_maximo', xp_min: 'xp_minimo',
+    setrole: 'asignar_rol', prize: 'premio', winners: 'ganadores',
+    option1: 'opcion_1', option2: 'opcion_2', option3: 'opcion_3', option4: 'opcion_4',
+    option5: 'opcion_5', option6: 'opcion_6', option7: 'opcion_7', option8: 'opcion_8',
+    option9: 'opcion_9',
+    page: 'pagina', query: 'consulta', url: 'url', word: 'palabra', term: 'termino',
+    index: 'indice', note: 'nota', task: 'tarea', list_id: 'id_lista',
+    destination: 'destino', mode: 'modo', volume: 'volumen', position: 'posicion',
+    seconds: 'segundos', minutes: 'minutos',
+});
+
+function applySpanishNameLocalizations(commandData) {
+    const localize = (builder) => {
+        if (!builder || typeof builder !== 'object') return;
+        const localizedName = SPANISH_COMMAND_NAMES[builder.name];
+        if (localizedName && typeof builder.setNameLocalizations === 'function') {
+            builder.setNameLocalizations({ 'es-419': localizedName });
+        }
+        if (Array.isArray(builder.options)) {
+            for (const nestedOption of builder.options) localize(nestedOption);
+        }
+    };
+    localize(commandData);
+}
+
 function getSubcommandInfo(commandData) {
     const subcommands = [];
     
@@ -70,6 +145,7 @@ export async function loadCommands(client) {
             
             const commandModule = await import(`file://${filePath}`);
             const command = commandModule.default || commandModule;
+            applySpanishNameLocalizations(command.data);
             
             if (!command.data || !command.execute) {
                 logger.warn(`Command at ${filePath} is missing required "data" or "execute" property.`);

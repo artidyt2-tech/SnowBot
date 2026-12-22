@@ -7,15 +7,15 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("kick")
-        .setDescription("Kick a user from the server")
+        .setDescription("Expulsa a un usuario del servidor")
         .addUserOption((option) =>
             option
                 .setName("target")
-                .setDescription("The user to kick")
+                .setDescription("Usuario que quieres expulsar")
                 .setRequired(true),
         )
         .addStringOption((option) =>
-            option.setName("reason").setDescription("Reason for the kick"),
+            option.setName("reason").setDescription("Motivo de la expulsión"),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers),
     category: "moderation",
@@ -23,11 +23,11 @@ export default {
     async execute(interaction, config, client) {
         const targetUser = interaction.options.getUser("target");
         const member = interaction.options.getMember("target");
-        const reason = interaction.options.getString("reason") || "No reason provided";
+        const reason = interaction.options.getString("reason") || "No se indicó ningún motivo";
 
         if (!targetUser) {
             throw new TitanBotError(
-                'Missing target user',
+                'Falta indicar el usuario objetivo',
                 ErrorTypes.USER_INPUT,
                 'You must specify a user to kick.',
                 { subtype: 'invalid_user' },
@@ -52,7 +52,7 @@ export default {
 
         if (!member) {
             throw new TitanBotError(
-                "Target not found",
+                "No se encontró al objetivo",
                 ErrorTypes.USER_INPUT,
                 "The target user is not currently in this server.",
                 { subtype: 'user_not_found' },
@@ -70,7 +70,7 @@ export default {
             embeds: [
                 successEmbed(
                     `👢 **Kicked** ${targetUser.tag}`,
-                    `**Reason:** ${reason}\n**Case ID:** #${result.caseId}`,
+                    `**Motivo:** ${reason}\n**ID del caso:** #${result.caseId}`,
                 ),
             ],
         });

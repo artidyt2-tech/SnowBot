@@ -35,16 +35,38 @@ const CATEGORY_ICONS = {
     Counter: "🔢",
     Tools: "🛠️",
     Search: "🔍",
-    "Reaction Roles": "🎭",
+    "Reaction roles": "🎭",
     Community: "👥",
     Birthday: "🎂",
     "Join To Create": "🔌",
     Verification: "✅",
 };
 
+const CATEGORY_LABELS = {
+    Core: "General",
+    Moderation: "Moderación",
+    Economy: "Economía",
+    Music: "Música",
+    Fun: "Diversión",
+    Leveling: "Niveles",
+    Utility: "Utilidades",
+    Ticket: "Tickets",
+    Welcome: "Bienvenidas y despedidas",
+    Giveaway: "Sorteos",
+    Counter: "Contadores",
+    Tools: "Herramientas",
+    Search: "Búsqueda",
+    "Reaction roles": "Roles por reacción",
+    Community: "Comunidad",
+    Birthday: "Cumpleaños",
+    "Join To Create": "Únete para crear",
+    Verification: "Verificación",
+    "Server Stats": "Estadísticas del servidor",
+};
+
 function formatCategoryName(rawCategory) {
     return rawCategory
-        .replace(/_/g, '')
+        .replace(/_/g, ' ')
         .replace(/([a-z])([A-Z])/g, '$1 $2')
         .replace(/\b\w/g, (char) => char.toUpperCase());
 }
@@ -60,16 +82,17 @@ export async function createInitialHelpMenu(client) {
 
     const options = [
         {
-            label: "📋 All Commands",
-            description: "Browse every available command in a single list",
+            label: "📋 Todos los comandos",
+            description: "Consulta todos los comandos disponibles en una sola lista",
             value: ALL_COMMANDS_ID,
         },
         ...categoryDirs.map((category) => {
             const categoryName = formatCategoryName(category);
+            const categoryLabel = CATEGORY_LABELS[categoryName] || categoryName;
             const icon = CATEGORY_ICONS[categoryName] || "🔍";
             return {
-                label: `${icon} ${categoryName}`,
-                description: `View commands in the ${categoryName} category`,
+                label: `${icon} ${categoryLabel}`,
+                description: `Consulta los comandos de la categoría ${categoryLabel}`,
                 value: category,
             };
         }),
@@ -77,54 +100,55 @@ export async function createInitialHelpMenu(client) {
 
     const botName = client?.user?.username || "Bot";
     const embed = createEmbed({
-        title: `📖 ${botName} Help`,
-        description: 'Set up your server, pick what to enable, then browse commands below.',
+        title: `📖 Ayuda de ${botName}`,
+        description: 'Configura tu servidor, elige qué funciones activar y después consulta los comandos disponibles.',
         color: 'primary',
         thumbnail: client.user?.displayAvatarURL?.({ size: 1024 }),
         fields: [
             {
-                name: '🚀 Getting Started',
+                name: '🚀 Primeros pasos',
                 value: [
-                    '**1. Launch setup** — Run `/configwizard` to configure prefix, mod role, and logs.',
-                    '**2. Enable systems** — Use `/commands dashboard` to turn categories on or off.',                    '**3. Browse commands** — Use the menu below to view categories and commands.',
+                    '**1. Configura el servidor** — Ejecuta `/configwizard` para configurar el prefijo, el rol de moderación y los registros.',
+                    '**2. Activa las funciones** — Usa `/commands dashboard` para activar o desactivar categorías.',
+                    '**3. Explora los comandos** — Usa el menú de abajo para consultar las categorías y sus comandos.',
                 ].join('\n'),
                 inline: false,
             },
             {
-                name: 'ℹ️ How It Works',
+                name: 'ℹ️ Cómo funciona',
                 value: [
-                    '• Dashboard commands manage each feature visually',
-                    '• Settings are saved per server',
-                    '• Slash commands and prefixes both work once enabled',
+                    '• Los paneles te permiten administrar cada función de forma visual',
+                    '• Los ajustes se guardan por servidor',
+                    '• Los comandos de barra y de prefijo funcionan cuando están activados',
                 ].join('\n'),
                 inline: false,
             },
             {
                 name: '\u200B',
-                value: `-# ${botName} is [open source](https://youtu.be/1jCZX8s3bJE?si=NPOYx-vxVE1I5vJK)`,
+                value: `-# ${botName} es [software de código abierto](https://youtu.be/1jCZX8s3bJE?si=NPOYx-vxVE1I5vJK)`,
                 inline: false,
             },
         ],
     });
 
     embed.setFooter({ 
-        text: "Made with ❤️" 
+        text: "Hecho con ❤️" 
     });
     embed.setTimestamp();
 
     const bugReportButton = new ButtonBuilder()
         .setCustomId(BUG_REPORT_BUTTON_ID)
-        .setLabel("Report Bug")
+        .setLabel("Reportar un error")
         .setStyle(ButtonStyle.Danger);
 
     const supportButton = new ButtonBuilder()
-        .setLabel("Support Server")
+        .setLabel("Servidor de soporte")
         .setURL("https://discord.gg/QnWNz2dKCE")
         .setStyle(ButtonStyle.Link);
 
     const selectRow = createSelectMenu(
         CATEGORY_SELECT_ID,
-        "Select to view the commands",
+        "Selecciona una categoría para ver sus comandos",
         options,
     );
 
@@ -143,7 +167,7 @@ export default {
     slashOnly: true,
     data: new SlashCommandBuilder()
         .setName("help")
-        .setDescription("Displays the help menu with all available commands"),
+        .setDescription("Muestra el menú de ayuda con todos los comandos disponibles"),
 
     async execute(interaction, guildConfig, client) {
         
@@ -164,8 +188,8 @@ export default {
                 }
 
                 const closedEmbed = createEmbed({
-                    title: "Help menu closed",
-                    description: "Help menu has been closed, use /help again.",
+                    title: "Menú de ayuda cerrado",
+                    description: "El menú de ayuda se cerró. Vuelve a usar /help para abrirlo.",
                     color: "secondary",
                 });
 

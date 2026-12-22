@@ -124,7 +124,7 @@ export function createLeaderboardEmbed(leaderboard, guild) {
     .setTimestamp();
     
   if (!leaderboard || leaderboard.length === 0) {
-    embed.setDescription('No users on the leaderboard yet!');
+    embed.setDescription('¡Todavía no hay usuarios en la clasificación!');
     return embed;
   }
   
@@ -154,7 +154,7 @@ export async function getLevelingConfig(client, guildId) {
       enabled: true,
       xpPerMessage: { min: 15, max: 25 },
       xpCooldown: 20,
-      levelUpMessage: '{user} has leveled up to level {level}!',
+      levelUpMessage: '¡{user} ha subido al nivel {level}!',
       levelUpChannel: null,
       ignoredChannels: [],
       ignoredRoles: [],
@@ -169,7 +169,7 @@ export async function getLevelingConfig(client, guildId) {
       enabled: true,
       xpPerMessage: { min: 15, max: 25 },
       xpCooldown: 20,
-      levelUpMessage: '{user} has leveled up to level {level}!',
+      levelUpMessage: '¡{user} ha subido al nivel {level}!',
       levelUpChannel: null,
       ignoredChannels: [],
       ignoredRoles: [],
@@ -307,7 +307,7 @@ export async function addLevels(client, guildId, userId, levels) {
       throw new TitanBotError(
         'Leveling system is disabled on this server',
         ErrorTypes.CONFIGURATION,
-        'The leveling system is currently disabled on this server.'
+        'El sistema de niveles está desactivado en este servidor.'
       );
     }
 
@@ -359,7 +359,7 @@ export async function removeLevels(client, guildId, userId, levels) {
       throw new TitanBotError(
         'Leveling system is disabled on this server',
         ErrorTypes.CONFIGURATION,
-        'The leveling system is currently disabled on this server.'
+        'El sistema de niveles está desactivado en este servidor.'
       );
     }
 
@@ -403,7 +403,7 @@ export async function setUserLevel(client, guildId, userId, level) {
       throw new TitanBotError(
         'Leveling system is disabled on this server',
         ErrorTypes.CONFIGURATION,
-        'The leveling system is currently disabled on this server.'
+        'El sistema de niveles está desactivado en este servidor.'
       );
     }
 

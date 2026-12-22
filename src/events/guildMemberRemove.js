@@ -36,12 +36,12 @@ export default {
                 );
 
                 const embedTitle = formatWelcomeMessage(
-                    welcomeConfig.leaveEmbed?.title || '👋 Goodbye',
+                    welcomeConfig.leaveEmbed?.title || '👋 Hasta pronto',
                     formatData
                 );
                 const embedFooter = welcomeConfig.leaveEmbed?.footer
                     ? formatWelcomeMessage(welcomeConfig.leaveEmbed.footer, formatData)
-                    : `Goodbye from ${guild.name}!`;
+                    : `¡Hasta luego, ${guild.name}!`;
 
                 const canEmbed = permissions.has(PermissionFlagsBits.EmbedLinks);
 
@@ -86,10 +86,10 @@ export default {
                 data: {
                     title: 'User left',
                     lines: [
-                        `**User:** ${user.toString()} (${user.tag})`,
+                        `**Usuario:** ${user.toString()} (${user.tag})`,
                         `**ID:** \`${user.id}\``,
-                        `**Joined:** <t:${Math.floor((member.joinedTimestamp || Date.now()) / 1000)}:R>`,
-                        `**Members:** ${guild.memberCount}`,
+                        `**Se unió:** <t:${Math.floor((member.joinedTimestamp || Date.now()) / 1000)}:R>`,
+                        `**Miembros:** ${guild.memberCount}`,
                     ],
                     quoted: false,
                     thumbnail: user.displayAvatarURL({ dynamic: true }),

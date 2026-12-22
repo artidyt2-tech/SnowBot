@@ -8,16 +8,16 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
         .setName("unban")
-        .setDescription("Unban a user from the server")
+        .setDescription("Quita el baneo de un usuario del servidor")
         .addStringOption(option =>
             option
                 .setName("target")
-                .setDescription("The ID (or mention) of the user to unban")
+                .setDescription("ID o mención del usuario al que quieres quitarle el baneo")
                 .setRequired(true),
         )
         .addStringOption(option =>
             option.setName("reason")
-                .setDescription("Reason for the unban")
+                .setDescription("Motivo para quitar el baneo")
                 .setRequired(false),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers),
@@ -40,7 +40,7 @@ export default {
         if (!/^\d{17,20}$/.test(targetId)) {
             return replyUserError(interaction, {
                 type: ErrorTypes.USER_INPUT,
-                message: 'Please provide a valid user ID or mention.',
+                message: 'Indica un ID de usuario o una mención válida.',
             });
         }
 
@@ -52,7 +52,7 @@ export default {
             });
         }
 
-        const reason = interaction.options.getString("reason") || "No reason provided";
+        const reason = interaction.options.getString("reason") || "No se indicó ningún motivo";
 
         const result = await ModerationService.unbanUser({
             guild: interaction.guild,
@@ -65,7 +65,7 @@ export default {
             embeds: [
                 successEmbed(
                     "✅ User Unbanned",
-                    `Successfully unbanned **${targetUser.tag}** from the server.\n\n**Reason:** ${reason}\n**Case ID:** #${result.caseId}`,
+                    `Se quitó el baneo de **${targetUser.tag}**.\n\n**Motivo:** ${reason}\n**ID del caso:** #${result.caseId}`,
                 ),
             ],
         });

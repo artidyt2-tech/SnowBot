@@ -4,7 +4,7 @@ import { botConfig } from '../bot.js';
 const { currency } = botConfig.economy;
 
 export const shopConfig = {
-    name: 'TitanBot Shop',
+    name: 'Tienda de SnowBot',
     currency: currency.name,
     currencyName: currency.name,
     currencyNamePlural: currency.namePlural || `${currency.name}s`,
@@ -13,29 +13,29 @@ export const shopConfig = {
     categories: [
         {
             id: 'consumables',
-            name: 'Consumables',
-            description: 'One-time use items that provide temporary benefits',
+            name: 'Consumibles',
+            description: 'Artículos de un solo uso que ofrecen beneficios temporales',
             icon: '🍯',
             itemTypes: ['consumable']
         },
         {
             id: 'upgrades',
-            name: 'Upgrades',
-            description: 'Permanent upgrades that enhance your abilities',
+            name: 'Mejoras',
+            description: 'Mejoras permanentes que aumentan tus habilidades',
             icon: '⚡',
             itemTypes: ['upgrade']
         },
         {
             id: 'tools',
-            name: 'Tools',
-            description: 'Equipment that helps you gather resources more efficiently',
+            name: 'Herramientas',
+            description: 'Equipo que te ayuda a reunir recursos con mayor eficiencia',
             icon: '⛏️',
             itemTypes: ['tool']
         },
         {
             id: 'roles',
             name: 'Roles',
-            description: 'Special roles with unique perks',
+            description: 'Roles especiales con ventajas únicas',
             icon: '🎭',
             itemTypes: ['role']
         }
@@ -97,7 +97,7 @@ mythic: '#E74C3C'
             enabled: true,
 interval: 86400000,
 announcementChannel: null,
-            message: '🛒 **Shop Restocked!** New items are now available!'
+            message: '🛒 **¡Tienda reabastecida!** ¡Hay nuevos artículos disponibles!'
         },
         
         sales: {
@@ -106,7 +106,7 @@ announcementChannel: null,
                 {
 day: 0,
 discount: 0.2,
-                    message: '🔥 **Weekend Sale!** 20% off all items!'
+                    message: '🔥 **¡Oferta de fin de semana!** ¡20 % de descuento en todos los artículos!'
                 },
             ]
         }

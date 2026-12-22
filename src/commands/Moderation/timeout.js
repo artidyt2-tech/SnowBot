@@ -18,23 +18,23 @@ const durationChoices = [
 export default {
     data: new SlashCommandBuilder()
         .setName("timeout")
-        .setDescription("Timeout a user for a specific duration.")
+        .setDescription("Aplica un tiempo de espera a un usuario durante un periodo específico.")
         .addUserOption((option) =>
             option
                 .setName("target")
-                .setDescription("User to timeout")
+                .setDescription("Usuario al que quieres aplicar el tiempo de espera")
                 .setRequired(true),
         )
         .addIntegerOption(
             (option) =>
                 option
                     .setName("duration")
-                    .setDescription("Duration of the timeout")
+                    .setDescription("Duración del tiempo de espera")
                     .setRequired(true)
                     .addChoices(...durationChoices),
         )
         .addStringOption((option) =>
-            option.setName("reason").setDescription("Reason for the timeout"),
+            option.setName("reason").setDescription("Motivo del tiempo de espera"),
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers),
     category: "moderation",
@@ -53,11 +53,11 @@ export default {
         const targetUser = interaction.options.getUser("target");
         const member = interaction.options.getMember("target");
         const durationMinutes = interaction.options.getInteger("duration");
-        const reason = interaction.options.getString("reason") || "No reason provided";
+        const reason = interaction.options.getString("reason") || "No se indicó ningún motivo";
 
         if (!targetUser) {
             throw new TitanBotError(
-                'Missing target user',
+                'Falta indicar el usuario objetivo',
                 ErrorTypes.USER_INPUT,
                 'You must specify a user to timeout.',
                 { subtype: 'invalid_user' },
@@ -80,7 +80,7 @@ export default {
         }
         if (!member) {
             throw new TitanBotError(
-                "Target not found",
+                "No se encontró al objetivo",
                 ErrorTypes.USER_INPUT,
                 "The target user is not currently in this server.",
             );
@@ -103,7 +103,7 @@ export default {
             embeds: [
                 successEmbed(
                     `⏳ **Timed out** ${targetUser.tag} for ${durationDisplay}.`,
-                    `**Reason:** ${reason}\n**Case ID:** #${result.caseId}`,
+                    `**Motivo:** ${reason}\n**ID del caso:** #${result.caseId}`,
                 ),
             ],
         });

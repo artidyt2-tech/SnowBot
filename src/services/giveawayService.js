@@ -140,7 +140,7 @@ export function createGiveawayEmbed(giveaway, status, winners = []) {
         
         const embed = new EmbedBuilder()
             .setTitle(`${statusEmoji} ${giveaway.prize}`)
-            .setDescription('React with the button below to enter!')
+            .setDescription('¡Reacciona con el botón de abajo para participar!')
             .setColor(color)
             .addFields(
                 { name: '👤 Hosted by', value: `<@${giveaway.hostId}>`, inline: true },
@@ -151,7 +151,7 @@ export function createGiveawayEmbed(giveaway, status, winners = []) {
         if (isEnded) {
             const winnerDisplay = winners.length > 0 
                 ? winners.map(id => `<@${id}>`).join(', ')
-                : 'No valid entries';
+                : 'No hay participaciones válidas';
             embed.addFields({ name: '🎯 Winners', value: winnerDisplay, inline: false });
         } else {
             const endTime = giveaway.endsAt || giveaway.endTime;
@@ -284,7 +284,7 @@ export async function endGiveaway(client, giveaway, guildId, endedBy) {
             throw new TitanBotError(
                 `Giveaway ${giveaway.messageId} is already ended`,
                 ErrorTypes.VALIDATION,
-                'This giveaway has already ended.',
+                'Este sorteo ya terminó.',
                 { giveawayId: giveaway.messageId, status: 'already_ended' }
             );
         }

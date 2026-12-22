@@ -24,7 +24,7 @@ export function getCategoryStatus(enabledEvents, category, auditEnabled) {
 }
 
 async function formatChannelMention(guild, id) {
-  if (!id) return '`Not configured`';
+  if (!id) return '`No configurado`';
   const channel = guild.channels.cache.get(id) ?? await guild.channels.fetch(id).catch(() => null);
   return channel ? channel.toString() : `⚠️ Missing (${id})`;
 }
@@ -53,12 +53,12 @@ export async function buildLoggingDashboardView(interaction, client) {
   const { enabled: enabledCount, total } = countEnabledCategories(loggingStatus.enabledEvents, auditEnabled);
 
   const embed = new EmbedBuilder()
-    .setTitle('📝 Logging Dashboard')
+    .setTitle('📝 Panel de registros')
     .setDescription(`Manage server logging for **${interaction.guild.name}**. Use the menu below to configure channels, categories, and filters.`)
     .setColor(auditEnabled ? getColor('success') : getColor('warning'))
     .addFields(
       {
-        name: 'Logging Status',
+        name: 'Estado de los registros',
         value: auditEnabled ? '✅ Enabled' : '❌ Disabled',
         inline: true,
       },
@@ -82,7 +82,7 @@ export async function buildLoggingDashboardView(interaction, client) {
         inline: false,
       },
       {
-        name: 'Ticket Channels (read-only)',
+        name: 'Canales de tickets (solo lectura)',
         value: [
           `**Ticket Logs:** ${lifecycleChannel}`,
           `**Transcripts:** ${transcriptChannel}`,
@@ -112,10 +112,10 @@ export async function buildLoggingCategoriesView(interaction, client) {
     .setDescription(
       auditEnabled
         ? 'Toggle which types of events are logged to your audit channel.'
-        : '⚠️ Logging is disabled. Enable it from the main dashboard to send logs.',
+        : '⚠️ Los registros están desactivados. Actívalos desde el panel principal para que se envíen.',
     )
     .setColor(getColor('info'))
-    .addFields({ name: 'Category Status', value: categoryLines, inline: false })
+    .addFields({ name: 'Estado de la categoría', value: categoryLines, inline: false })
     .setFooter({ text: 'Green = logging on · Red = logging off' })
     .setTimestamp();
 
@@ -137,11 +137,11 @@ export async function buildLoggingFilterView(interaction, client) {
 
   const embed = new EmbedBuilder()
     .setTitle('🔇 Log Ignore Filters')
-    .setDescription('Users and channels on this list will be skipped when sending audit logs.')
+    .setDescription('Los usuarios y canales de esta lista se omitirán al enviar los registros de auditoría.')
     .setColor(getColor('info'))
     .addFields(
       { name: 'Ignored Users', value: userLines.slice(0, 1024), inline: false },
-      { name: 'Ignored Channels', value: channelLines.slice(0, 1024), inline: false },
+      { name: 'Canales ignorados', value: channelLines.slice(0, 1024), inline: false },
     )
     .setFooter({ text: 'Use the buttons below to add or remove filters' })
     .setTimestamp();
@@ -180,7 +180,7 @@ export default {
   async execute(interaction, config, client) {
     try {
       if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
-        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need **Manage Server** permissions to view the logging dashboard.' });
+        return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'Necesitas el permiso **Gestionar servidor** para ver el panel de registros.' });
       }
 
       await InteractionHelper.safeDefer(interaction, { flags: MessageFlags.Ephemeral });
@@ -188,7 +188,7 @@ export default {
       await InteractionHelper.safeEditReply(interaction, { embeds: [embed], components });
     } catch (error) {
       logger.error('logging_dashboard error:', error);
-      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Failed to load the logging dashboard.' });
+      await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'No se pudo cargar el panel de registros.' });
     }
   },
 };

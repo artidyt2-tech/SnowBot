@@ -9,11 +9,11 @@ const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 export default {
     data: new SlashCommandBuilder()
         .setName("weather")
-        .setDescription("Get real-time weather information for a location")
+        .setDescription("Consulta el clima en tiempo real de una ubicación")
         .addStringOption((option) =>
             option
                 .setName("city")
-                .setDescription("The city name, e.g., 'London' or 'Tokyo'")
+                .setDescription("Nombre de la ciudad, por ejemplo, 'Monterrey' o 'Ciudad de México'")
                 .setRequired(true),
         ),
 
@@ -41,7 +41,7 @@ export default {
                 city: city,
                 guildId: interaction.guildId
             });
-            await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: `Could not find a location for **${city}**. Please check the spelling.` });
+            await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: `No se encontró la ubicación **${city}**. Comprueba que esté bien escrita.` });
             return;
         }
 
@@ -60,7 +60,7 @@ export default {
                 userId: interaction.user.id,
                 guildId: interaction.guildId
             });
-            await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'A weather service error occurred.' });
+            await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Ocurrió un error en el servicio meteorológico.' });
             return;
         }
 
@@ -107,7 +107,7 @@ export default {
 
 function getWeatherDescription(code) {
     if (code >= 0 && code <= 3) {
-        return { description: "Clear sky / Partly cloudy", emoji: "" };
+        return { description: "Cielo despejado / Parcialmente nublado", emoji: "" };
     } else if (code >= 45 && code <= 48) {
         return { description: "Fog and Rime fog", emoji: "" };
     } else if (code >= 51 && code <= 67) {
@@ -119,5 +119,5 @@ function getWeatherDescription(code) {
     } else if (code >= 95 && code <= 99) {
         return { description: "Thunderstorm", emoji: "" };
     }
-    return { description: "Unknown conditions.", emoji: "" };
+    return { description: "Condiciones desconocidas.", emoji: "" };
 }

@@ -26,7 +26,7 @@ export const COUNTER_TYPE_CONFIG = {
 
 function getCounterConfig(type) {
   return COUNTER_TYPE_CONFIG[type] || {
-    label: 'Unknown',
+    label: 'Desconocido',
     baseName: 'Counter',
     emoji: '❓'
   };
@@ -194,7 +194,7 @@ export async function updateCounter(client, guild, counter) {
               lines: [
                 formatLogLine('Type', getCounterTypeLabel(type)),
                 formatLogLine('Count', count.toString()),
-                formatLogLine('Channel', channel.toString()),
+                formatLogLine('Canal', channel.toString()),
               ],
               channelId: channel.id,
             },

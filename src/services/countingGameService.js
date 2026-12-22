@@ -112,7 +112,7 @@ const COUNTING_SYSTEMS = {
   },
   math: {
     label: 'Math Expressions',
-    description: 'Use a math expression that equals the next number, like 4*4=16',
+    description: 'Usa una expresión matemática cuyo resultado sea el siguiente número, como 4*4=16.',
     toString: (n) => `${n}`,
     parse: (value) => {
       const expression = value.replace(/\s+/g, '');

@@ -1,102 +1,102 @@
-# Contributing to TitanBot
+# Cómo contribuir a SnowBot
 
-Thank you for your interest in contributing to TitanBot! This guide covers local setup, project conventions, and what we look for in pull requests.
+¡Gracias por tu interés en contribuir a SnowBot! Esta guía explica cómo preparar el entorno local, qué convenciones sigue el proyecto y qué esperamos de las solicitudes de cambios.
 
-## Ways to Contribute
+## Formas de contribuir
 
-- Bug fixes and reliability improvements
-- New commands or enhancements to existing features
-- Documentation updates
+- Corregir errores y mejorar la estabilidad.
+- Crear comandos o mejorar funciones existentes.
+- Actualizar la documentación.
 
-Before starting large features, open an issue or discuss in the [support server](https://discord.gg/8kJBYhTGW9) so we can align on scope and avoid duplicate work.
+Antes de empezar una función grande, abre una incidencia o coméntala en el [servidor de soporte](https://discord.gg/8kJBYhTGW9) para acordar el alcance y evitar trabajo duplicado.
 
-## Getting Started
+## Primeros pasos
 
-### Prerequisites
+### Requisitos
 
-- **Node.js 20+** (Docker and CI use Node 20)
-- **PostgreSQL** (recommended for development; the bot can fall back to in-memory storage if PostgreSQL is unavailable)
-- A **Discord bot application** with the intents listed in [README.md](README.md#required-bot-intents)
+- **Node.js 20 o superior** (Docker y CI utilizan Node 20).
+- **PostgreSQL** (recomendado para desarrollo; el bot puede usar almacenamiento en memoria si PostgreSQL no está disponible).
+- Una **aplicación de bot de Discord** con las intenciones indicadas en [README.md](README.md#intenciones-necesarias-del-bot).
 
-### Local Setup
+### Configuración local
 
-1. Fork and clone the repository.
-2. Install dependencies:
+1. Crea un fork y clona el repositorio.
+2. Instala las dependencias:
    ```bash
    npm install
    ```
-3. Copy the environment file and configure it:
+3. Copia el archivo de entorno y configúralo:
    ```bash
    cp .env.example .env
    ```
-   At minimum, set `DISCORD_TOKEN`, `CLIENT_ID`, and `GUILD_ID` for single-server development. See [README.md](README.md#manual-installation-steps) for full configuration options.
-4. Verify your database setup (when using PostgreSQL):
+   Como mínimo, configura `DISCORD_TOKEN`, `CLIENT_ID` y `GUILD_ID` para trabajar con un solo servidor. Consulta [README.md](README.md#instalación-manual) para ver todas las opciones.
+4. Verifica la base de datos (si usas PostgreSQL):
    ```bash
    npm run migrate:check
    ```
-5. Start the bot:
+5. Inicia el bot:
    ```bash
    npm start
    ```
 
-For Docker-based setup, see [README.md](README.md#docker-deployment-recommended).
+Para configurar el proyecto con Docker, consulta [README.md](README.md#despliegue-con-docker-recomendado).
 
-## Development Workflow
+## Flujo de desarrollo
 
-1. **Fork the repository** and create a branch from `main`.
-2. **Make focused changes** — one logical change per pull request when possible.
-3. **Open a pull request** with a clear description of what changed and why.
+1. **Crea un fork** y abre una rama a partir de `main`.
+2. **Haz cambios acotados:** procura incluir un solo cambio lógico por solicitud de incorporación.
+3. **Abre una solicitud de incorporación** con una descripción clara de qué cambió y por qué.
 
-Use descriptive branch names, for example:
+Usa nombres de rama descriptivos, por ejemplo:
 
-- `fix/ticket-panel-refresh`
-- `feat/economy-shop-filter`
-- `docs/contributing-guide`
+- `fix/actualizacion-panel-tickets`
+- `feat/filtro-tienda-economia`
+- `docs/guia-contribuciones`
 
-## Database & Migrations
+## Base de datos y migraciones
 
-TitanBot uses PostgreSQL as its primary store. If PostgreSQL is unreachable at startup, the bot can operate in a **degraded in-memory mode** — but that mode is not suitable for production and should not be the only way you test persistence-related changes.
+SnowBot utiliza PostgreSQL como almacenamiento principal. Si PostgreSQL no está disponible al iniciar, el bot puede funcionar en un **modo degradado con almacenamiento en memoria**. Ese modo no es adecuado para producción y no debería ser la única forma de probar cambios relacionados con la persistencia.
 
-Useful commands:
+Comandos útiles:
 
-| Command | Purpose |
+| Comando | Función |
 | --- | --- |
-| `npm run migrate` | Apply migrations |
-| `npm run migrate:check` | Verify schema version matches expectations |
-| `npm run migrate:status` | Show current migration status |
+| `npm run migrate` | Aplica las migraciones. |
+| `npm run migrate:check` | Comprueba que la versión del esquema coincida con la esperada. |
+| `npm run migrate:status` | Muestra el estado actual de las migraciones. |
 
-If your change modifies the database schema, update the expected schema version in `.env.example` (`SCHEMA_VERSION`, `SCHEMA_VERSION_LABEL`) and ensure `npm run migrate:check` passes locally.
+Si tu cambio modifica el esquema de la base de datos, actualiza la versión esperada en `.env.example` (`SCHEMA_VERSION`, `SCHEMA_VERSION_LABEL`) y comprueba que `npm run migrate:check` termine correctamente.
 
-Test features that read or write guild data with **both** PostgreSQL and the memory fallback when feasible.
+Cuando sea posible, prueba las funciones que leen o escriben datos del servidor tanto con PostgreSQL como con el almacenamiento alternativo en memoria.
 
-## Code Guidelines
+## Guías de código
 
-- **Match existing style** — ES modules (`import`/`export`), async/await, and the conventions used in neighboring files.
-- **Handle errors gracefully** — catch failures, log with context, and send user-friendly embed replies where appropriate.
-- **Avoid breaking guild isolation** — guild-specific config and data must stay scoped per server (`guild:{guildId}:...` keys, `interaction.guildId`).
-- **Keep changes minimal** — prefer extending existing utilities and services over duplicating logic.
-- **Document user-facing behavior** — update README.md when setup steps or configuration change; mention new env vars in `.env.example`.
+- **Respeta el estilo existente:** módulos ES (`import`/`export`), `async/await` y las convenciones de los archivos cercanos.
+- **Maneja los errores con cuidado:** captura fallos, registra suficiente contexto y muestra mensajes claros mediante embeds cuando corresponda.
+- **No rompas el aislamiento entre servidores:** los datos y ajustes específicos deben seguir asociados a cada servidor (`guild:{guildId}:...`, `interaction.guildId`).
+- **Mantén los cambios pequeños:** amplía las utilidades y servicios existentes antes de duplicar lógica.
+- **Documenta lo que ve el usuario:** actualiza README.md cuando cambien los pasos de instalación o la configuración; añade las variables nuevas a `.env.example`.
 
-There is no ESLint config in this repo today; consistency with surrounding code is the main bar.
+Actualmente el repositorio no tiene una configuración de ESLint. La referencia principal es la consistencia con el código existente.
 
-## Pull Request Checklist
+## Lista de revisión para solicitudes de cambios
 
-In your PR description, include:
+Incluye en la descripción de tu solicitud:
 
-- **What** changed
-- **Why** the change is needed
-- **How to test** it manually (commands, config, or env vars to set)
+- **Qué** cambió.
+- **Por qué** hace falta el cambio.
+- **Cómo probarlo** manualmente (comandos, configuración o variables de entorno necesarias).
 
-## Reporting Issues
+## Reportar problemas
 
-When reporting a bug, include:
+Al reportar un error, incluye:
 
-- Steps to reproduce
-- Expected vs. actual behavior
-- Relevant logs (`LOG_LEVEL=debug` can help locally)
-- Whether you use PostgreSQL or memory fallback
-- Bot version / commit hash if known
+- Pasos para reproducirlo.
+- Resultado esperado y resultado real.
+- Registros relevantes (`LOG_LEVEL=debug` puede ayudar en local).
+- Si utilizas PostgreSQL o el almacenamiento alternativo en memoria.
+- La versión del bot o el hash del commit, si los conoces.
 
-## License
+## Licencia
 
-By contributing, you agree that your contributions will be licensed under the same [MIT License](LICENSE) that covers this project.
+Al contribuir, aceptas que tus contribuciones se distribuyan bajo la misma [licencia MIT](LICENSE) que cubre el proyecto.

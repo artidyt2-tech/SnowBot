@@ -6,7 +6,7 @@ import { TitanBotError, ErrorTypes } from '../../utils/errorHandler.js';
 import { logModerationAction } from '../../utils/moderation.js';
 
 function getTargetLabel(target) {
-  return target.user?.tag ?? target.displayName ?? 'this user';
+  return target.user?.tag ?? target.displayName ?? 'este usuario';
 }
 
 function getHighestRole(member) {
@@ -136,7 +136,7 @@ export class ModerationService {
     guild,
     user,
     moderator,
-    reason = 'No reason provided',
+    reason = 'No se indicó ningún motivo',
     deleteDays = 0
   }) {
     try {
@@ -210,7 +210,7 @@ export class ModerationService {
     guild,
     member,
     moderator,
-    reason = 'No reason provided'
+    reason = 'No se indicó ningún motivo'
   }) {
     try {
       if (!guild || !member || !moderator) {
@@ -268,7 +268,7 @@ export class ModerationService {
     member,
     moderator,
     durationMs,
-    reason = 'No reason provided'
+    reason = 'No se indicó ningún motivo'
   }) {
     try {
       if (!guild || !member || !moderator || !durationMs) {
@@ -392,7 +392,7 @@ export class ModerationService {
     guild,
     user,
     moderator,
-    reason = 'No reason provided'
+    reason = 'No se indicó ningún motivo'
   }) {
     try {
       if (!guild || !user || !moderator) {

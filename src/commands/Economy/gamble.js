@@ -13,11 +13,11 @@ const GAMBLE_COOLDOWN = 5 * 60 * 1000;
 export default {
     data: new SlashCommandBuilder()
         .setName('gamble')
-        .setDescription('Gamble your money for a chance to win more')
+        .setDescription('Apuesta tu dinero con la posibilidad de ganar más')
         .addIntegerOption(option =>
             option
                 .setName('amount')
-                .setDescription('Amount of cash to gamble')
+                .setDescription('Cantidad de dinero que quieres apostar')
                 .setRequired(true)
                 .setMinValue(1)
         ),
@@ -107,7 +107,7 @@ userData.lastGamble = now;
             const newCash = userData.wallet;
 
             resultEmbed.addFields({
-                name: "New Cash Balance",
+                name: "Nuevo saldo de efectivo",
                 value: `$${newCash.toLocaleString()}`,
                 inline: true,
             });

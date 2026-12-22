@@ -6,7 +6,7 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
     .setName("serverinfo")
-    .setDescription("Get detailed information about the server"),
+    .setDescription("Obtén información detallada del servidor"),
 
   async execute(interaction) {
     const deferSuccess = await InteractionHelper.safeDefer(interaction);
@@ -41,7 +41,7 @@ export default {
           inline: true,
         },
         {
-          name: "Creation Date",
+          name: "Fecha de creación",
           value: `<t:${createdTimestamp}:R>`,
           inline: true,
         },

@@ -13,11 +13,11 @@ const FINE_PERCENTAGE = 0.1;
 export default {
     data: new SlashCommandBuilder()
         .setName('rob')
-        .setDescription('Attempt to rob another user (very risky)')
+        .setDescription('Intenta robar a otro usuario (muy arriesgado)')
         .addUserOption(option =>
             option
                 .setName('user')
-                .setDescription('User to rob')
+                .setDescription('Usuario al que quieres robar')
                 .setRequired(true)
         ),
 
@@ -53,7 +53,7 @@ export default {
             
             if (!robberData || !victimData) {
                 throw createError(
-                    "Failed to load economy data",
+                    "No se pudieron cargar los datos de economía",
                     ErrorTypes.DATABASE,
                     "Failed to load economy data. Please try again later.",
                     { robberId: !!robberData, victimId: !!victimData, guildId }

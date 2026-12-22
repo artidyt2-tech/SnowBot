@@ -37,9 +37,9 @@ class EconomyService {
     if (!userData) {
       logger.error(`[ECONOMY_SERVICE] Failed to load economy data for daily`);
       throw createError(
-        "Failed to load economy data",
+        "No se pudieron cargar los datos de economía",
         ErrorTypes.DATABASE,
-        "Failed to load your economy data. Please try again later.",
+        "No se pudieron cargar tus datos de economía. Inténtalo de nuevo más tarde.",
         { userId, guildId }
       );
     }
@@ -138,7 +138,7 @@ class EconomyService {
         receiverLoaded: !!receiverData
       });
       throw createError(
-        "Failed to load economy data",
+        "No se pudieron cargar los datos de economía",
         ErrorTypes.DATABASE,
         "Failed to load economy data. Please try again later.",
         { senderId, receiverId, guildId }
@@ -152,7 +152,7 @@ class EconomyService {
         available: senderData.wallet
       });
       throw createError(
-        "Insufficient funds",
+        "Fondos insuficientes",
         ErrorTypes.VALIDATION,
         `You only have **$${senderData.wallet.toLocaleString()}** in cash.`,
         { required: amount, available: senderData.wallet, senderId }
@@ -229,9 +229,9 @@ class EconomyService {
   static async addMoney(client, guildId, userId, amount, source = 'unknown') {
     if (amount <= 0) {
       throw createError(
-        "Invalid amount",
+        "Cantidad no válida",
         ErrorTypes.VALIDATION,
-        "Amount must be positive",
+        "La cantidad debe ser positiva",
         { amount, userId, source }
       );
     }
@@ -263,9 +263,9 @@ class EconomyService {
   static async removeMoney(client, guildId, userId, amount, reason = 'unknown') {
     if (amount <= 0) {
       throw createError(
-        "Invalid amount",
+        "Cantidad no válida",
         ErrorTypes.VALIDATION,
-        "Amount must be positive",
+        "La cantidad debe ser positiva",
         { amount, userId, reason }
       );
     }
@@ -277,7 +277,7 @@ class EconomyService {
 
     if (balanceBefore < amount) {
       throw createError(
-        "Insufficient funds",
+        "Fondos insuficientes",
         ErrorTypes.VALIDATION,
         `You only have **$${balanceBefore.toLocaleString()}**.`,
         { required: amount, available: balanceBefore, reason }
@@ -416,7 +416,7 @@ class EconomyService {
       throw createError(
         "Invalid amount - not positive",
         ErrorTypes.VALIDATION,
-        "Amount must be positive",
+        "La cantidad debe ser positiva",
         context
       );
     }

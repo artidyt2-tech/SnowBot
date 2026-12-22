@@ -42,7 +42,7 @@ export function messageHasPanelMarker(message, { buttonCustomId, selectCustomId 
     return false;
 }
 
-export function formatPanelStatusField(panelStatus, { repostHint = 'Repost Panel' } = {}) {
+export function formatPanelStatusField(panelStatus, { repostHint = 'Volver a publicar el panel' } = {}) {
     if (!panelStatus) return '`Unknown`';
 
     if (panelStatus.exists) {

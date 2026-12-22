@@ -99,7 +99,7 @@ export function assertRiffyAvailable(client) {
         throw new TitanBotError(
             'Lavalink not configured',
             ErrorTypes.CONFIGURATION,
-            'Music is unavailable — Lavalink is not configured.',
+            'La música no está disponible: Lavalink no está configurado.',
         );
     }
 }
@@ -190,7 +190,7 @@ export async function joinVoiceChannel(client, interaction) {
     player.setVolume(guildData.volume);
 
     return successEmbed(
-        'Joined Voice Channel',
+        'Me uní al canal de voz',
         `Connected to **${channel.name}**. Use /play to start music, or /music for playback controls.`,
     );
 }
@@ -247,7 +247,7 @@ export async function playQuery(client, interaction, query) {
     ) {
         const track = tracks?.[0];
         if (!track) {
-            throw new TitanBotError('No results', ErrorTypes.USER_INPUT, 'No results found for that query.');
+            throw new TitanBotError('Sin resultados', ErrorTypes.USER_INPUT, 'No results found for that query.');
         }
 
         if (isDuplicateTrack(player, track)) {
@@ -270,7 +270,7 @@ export async function playQuery(client, interaction, query) {
 
         return {
             embed: successEmbed(
-                willPlayNow ? 'Now Playing' : 'Track Added',
+                willPlayNow ? 'Reproduciendo ahora' : 'Track Added',
                 willPlayNow
                     ? `**${track.info.title}**\n${track.info.author}`
                     : `**${track.info.title}**\n${track.info.author}\nPosition: #${queuePosition} in queue`,
@@ -278,16 +278,16 @@ export async function playQuery(client, interaction, query) {
         };
     }
 
-    throw new TitanBotError('No results', ErrorTypes.USER_INPUT, `No results found. (loadType: ${loadType})`);
+    throw new TitanBotError('Sin resultados', ErrorTypes.USER_INPUT, `No results found. (loadType: ${loadType})`);
 }
 
 export async function skipTrack(client, interaction) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.current) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'Nothing is playing right now.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay nada reproduciéndose en este momento.');
     }
     assertCanControl(interaction.member, player);
-    const title = player.current.info?.title || 'Unknown';
+    const title = player.current.info?.title || 'Desconocido';
     // Under track-loop, stop() would replay the same track. Clear it so the skip
     // advances; trackStart re-applies the stored loop mode to the next track.
     if (player.loop === 'track') {
@@ -300,7 +300,7 @@ export async function skipTrack(client, interaction) {
 export async function stopPlayback(client, interaction) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'No active music player.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay ningún reproductor de música activo.');
     }
     assertCanControl(interaction.member, player);
 
@@ -322,7 +322,7 @@ export async function stopPlayback(client, interaction) {
 
     guildData.stopConfirmPending = null;
     await destroyPlayerSession(client, interaction.guild.id, player, guildData);
-    return successEmbed('Stopped', 'Playback stopped and the queue was cleared.');
+    return successEmbed('Stopped', 'La reproducción se detuvo y se vació la cola.');
 }
 
 export async function applyPause(client, guildId) {
@@ -350,7 +350,7 @@ export async function applyResume(client, guildId) {
 export async function pausePlayback(client, interaction) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.current) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'Nothing is playing right now.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay nada reproduciéndose en este momento.');
     }
     assertCanControl(interaction.member, player);
 
@@ -365,7 +365,7 @@ export async function pausePlayback(client, interaction) {
 export async function resumePlayback(client, interaction) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.current) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'Nothing is playing right now.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay nada reproduciéndose en este momento.');
     }
     assertCanControl(interaction.member, player);
 
@@ -380,19 +380,19 @@ export async function resumePlayback(client, interaction) {
 export async function shuffleQueue(client, interaction) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.queue?.length) {
-        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'The queue is empty.');
+        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'La cola está vacía.');
     }
     assertCanControl(interaction.member, player);
     player.queue.shuffle();
     getGuildMusicData(interaction.guild.id).shuffle = true;
     await refreshPlayerMessage(client, interaction.guild.id);
-    return successEmbed('Shuffled', 'The queue has been shuffled.');
+    return successEmbed('Shuffled', 'Se mezcló el orden de la cola.');
 }
 
 export async function setLoopMode(client, interaction, mode) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'No active music player.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay ningún reproductor de música activo.');
     }
     assertCanControl(interaction.member, player);
 
@@ -400,7 +400,7 @@ export async function setLoopMode(client, interaction, mode) {
     guildData.loop = mode;
     player.setLoop(mode);
 
-    const labels = { none: 'Off', track: 'Track', queue: 'Queue' };
+    const labels = { none: 'Off', track: 'Track', queue: 'Cola' };
     await refreshPlayerMessage(client, interaction.guild.id);
     return successEmbed('Loop Updated', `Loop mode set to **${labels[mode] || mode}**.`);
 }
@@ -414,7 +414,7 @@ export async function toggleLoop(client, interaction) {
 export async function setVolume(client, interaction, volume) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'No active music player.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay ningún reproductor de música activo.');
     }
     assertCanControl(interaction.member, player);
 
@@ -433,7 +433,7 @@ export async function adjustVolume(client, interaction, delta) {
 export async function seekTrack(client, interaction, seconds) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.current) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'Nothing is playing right now.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay nada reproduciéndose en este momento.');
     }
     assertCanControl(interaction.member, player);
 
@@ -463,7 +463,7 @@ export async function seekTrack(client, interaction, seconds) {
 export async function removeFromQueue(client, interaction, index) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.queue?.length) {
-        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'The queue is empty.');
+        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'La cola está vacía.');
     }
     assertCanControl(interaction.member, player);
 
@@ -481,7 +481,7 @@ export async function removeFromQueue(client, interaction, index) {
 export async function moveInQueue(client, interaction, from, to) {
     const player = getPlayer(client, interaction.guild.id);
     if (!player?.queue?.length) {
-        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'The queue is empty.');
+        throw new TitanBotError('Empty queue', ErrorTypes.USER_INPUT, 'La cola está vacía.');
     }
     assertCanControl(interaction.member, player);
 
@@ -506,7 +506,7 @@ export async function clearQueue(client, interaction) {
     assertCanControl(interaction.member, player);
     player.queue.clear();
     await refreshPlayerMessage(client, interaction.guild.id);
-    return successEmbed('Queue Cleared', 'All queued tracks were removed.');
+    return successEmbed('Queue Cleared', 'Se quitaron todas las canciones de la cola.');
 }
 
 export async function setTwentyFourSeven(client, interaction, enabled) {
@@ -523,7 +523,7 @@ export async function setTwentyFourSeven(client, interaction, enabled) {
 export function buildNowPlayingReply(client, guildId) {
     const player = getPlayer(client, guildId);
     if (!player?.current) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'Nothing is playing right now.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay nada reproduciéndose en este momento.');
     }
     const guildData = getGuildMusicData(guildId);
     return {
@@ -534,7 +534,7 @@ export function buildNowPlayingReply(client, guildId) {
 export function buildQueueReply(client, guildId, page = 0) {
     const player = getPlayer(client, guildId);
     if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'No active music player.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'No hay ningún reproductor de música activo.');
     }
 
     const totalPages = Math.max(1, Math.ceil((player.queue?.length || 0) / getQueuePageSize()));
@@ -590,7 +590,7 @@ export async function leaveVoiceChannel(client, interaction) {
     const guildId = interaction.guild.id;
     const player = getPlayer(client, guildId);
     if (!player) {
-        throw new TitanBotError('No player', ErrorTypes.USER_INPUT, 'I am not in a voice channel.');
+        throw new TitanBotError('No hay ningún reproductor activo', ErrorTypes.USER_INPUT, 'I am not in a voice channel.');
     }
     assertCanControl(interaction.member, player);
 
@@ -600,7 +600,7 @@ export async function leaveVoiceChannel(client, interaction) {
 
     await destroyPlayerSession(client, guildId, player, guildData, { forceDisconnect: true });
 
-    return successEmbed('Left Voice Channel', `Disconnected from **${channelName}**.`);
+    return successEmbed('Salí del canal de voz', `Me desconecté de **${channelName}**.`);
 }
 
 export async function replyMusicSuccess(interaction, embed) {

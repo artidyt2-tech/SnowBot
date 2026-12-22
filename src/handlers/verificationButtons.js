@@ -10,7 +10,7 @@ export async function handleVerificationButton(interaction, client) {
         await InteractionHelper.safeDefer(interaction, { flags: MessageFlags.Ephemeral });
 
         if (!interaction.guild) {
-            return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'This button can only be used in a server.' });
+            return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'Este botón solo se puede usar dentro de un servidor.' });
         }
 
         const guild = interaction.guild;
@@ -28,7 +28,7 @@ export async function handleVerificationButton(interaction, client) {
         });
 
         if (result.status === 'already_verified') {
-            return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'You are already verified and have access to all server channels.' });
+            return await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Ya estás verificado y tienes acceso a todos los canales del servidor.' });
         }
 
         logger.info('User verified via button', {
@@ -39,7 +39,7 @@ export async function handleVerificationButton(interaction, client) {
 
         await InteractionHelper.safeEditReply(interaction, {
             embeds: [successEmbed(
-                "✅ Verification Successful!",
+                "✅ ¡Verificación exitosa!",
                 `You have been verified and given the **${result.roleName}** role!\n\nYou now have access to all server channels and features. Welcome! 🎉`
             )],
         });

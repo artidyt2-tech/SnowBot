@@ -178,7 +178,7 @@ const MAX_DISPLAYED_ROLE_PERMISSIONS = 5;
 export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) {
   const fields = [
     {
-      name: 'Role Name',
+      name: 'Nombre del rol',
       value: role.name,
       inline: true
     },
@@ -188,7 +188,7 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
       inline: true
     },
     {
-      name: 'Role ID',
+      name: 'ID del rol',
       value: role.id,
       inline: true
     }
@@ -209,7 +209,7 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
   fields.push(
     {
       name: 'Hoisted',
-      value: role.hoist ? 'Yes' : 'No',
+      value: role.hoist ? 'Sí' : 'No',
       inline: true
     },
     {
@@ -226,7 +226,7 @@ export function buildRoleAuditFields(role, { includeMemberCount = false } = {}) 
 
   if (includeMemberCount) {
     fields.push({
-      name: 'Members with Role',
+      name: 'Miembros con el rol',
       value: role.members.size.toString(),
       inline: true
     });

@@ -1,76 +1,84 @@
-# Security Policy — TitanBot
+# Política de seguridad — SnowBot
 
-We take security seriously. If you discover a vulnerability, please follow the policy below so we can triage and address it safely.
+La seguridad es importante. Si descubres una vulnerabilidad, sigue las indicaciones de esta política para que podamos evaluarla y atenderla de forma segura.
 
-## Summary / Self-hosting clarity
-TitanBot is distributed as open-source software for self-hosting. We (the maintainers) do not operate self-hosted instances and do not have access to user data or configurations on third-party deployments. Self-hosters are responsible for securing and operating their instances. This policy describes how to report vulnerabilities affecting the project code and guidance for self-hosters who discover security issues in their deployment.
+## Resumen y responsabilidad del alojamiento
 
-## Reporting a Vulnerability (preferred)
-- Preferred channel: Open a private GitHub Security Advisory for this repository (recommended).
-- If you cannot use GitHub Advisories, open a ticket: https:
-- Do NOT open a public issue with exploit details.
+SnowBot se distribuye como software de código abierto para que cada persona lo aloje por su cuenta. Las personas mantenedoras no operan las instancias autoalojadas ni tienen acceso a los datos o configuraciones de implementaciones de terceros. Quien aloja una instancia es responsable de protegerla y mantenerla. Esta política explica cómo reportar vulnerabilidades del código del proyecto y qué deben tener en cuenta quienes detecten problemas en su propia implementación.
 
-If you found a problem in your self-hosted instance that appears to be due to misconfiguration, please contact the instance operator/host first. If you believe the issue is caused by a vulnerability in TitanBot code, follow the reporting steps above and indicate whether the report comes from a self-hosted deployment.
+## Reportar una vulnerabilidad (método preferido)
 
-## Response timelines (what to expect)
-- Acknowledgement: within 72 hours.
-- Triage & severity estimate: within 7 days.
-- Fix/migration plan:
-  - Critical: aim to ship fix or mitigation within 7–14 days.
-  - High: aim to ship within 30 days.
-  - Medium/Low: addressed in a future release; communicated within 90 days.
-- Public disclosure: we will coordinate with the reporter and normally publish an advisory after a patch is released, or within 90 days if unresolved (unless the reporter requests otherwise).
+- **Canal preferido:** abre un aviso privado de seguridad de GitHub para este repositorio.
+- Si no puedes usar los avisos de GitHub, utiliza el canal privado de soporte del proyecto.
+- **No** abras una incidencia pública con detalles que permitan explotar la vulnerabilidad.
 
-## Safe testing rules (researcher rules of engagement)
-- Only test services you own or have explicit permission to test.
-- Do not exfiltrate, destroy, or modify user data.
-- Do not attempt to escalate to or access Discord user tokens, DMs, or other private user content.
-- Provide minimal, safe PoC that reproduces the issue. Redact sensitive data (tokens, PII).
-- If the vulnerability requires intrusive testing, contact us first to agree on a plan.
+Si encontraste un problema en una instancia autoalojada que parece deberse a una mala configuración, contacta primero a la persona que opera esa instancia o al proveedor de alojamiento. Si crees que el problema se debe a una vulnerabilidad en el código de SnowBot, sigue los pasos anteriores e indica si el hallazgo proviene de una implementación autoalojada.
 
-## What to include in your report
-- Component affected (e.g., database migration, command parser, OAuth).
-- Clear, minimal steps to reproduce.
-- Environment: commit SHA, release tag, Docker image tag, or version.
-- Whether the issue was observed on a self-hosted deployment (and the deployment configuration).
-- PoC (script, HTTP request, logs, screenshots) — sanitize secrets before sharing.
-- Impact (data exposure, privilege escalation, RCE, etc.).
-- Suggested mitigation (if any).
-- Contact info for follow-up.
+## Plazos de respuesta esperados
 
-## Incident reporting from self-hosted deployments
-If you operate a self-hosted TitanBot instance and suffer a security incident:
-- Immediately rotate any exposed secrets (bot token, DB credentials, API keys).
-- Take a snapshot of logs/configuration for investigation (avoid sharing secrets).
-- If you need upstream help, file a private security advisory and include sanitized reproduction steps and the TitanBot version/commit.
-- The maintainers can only fix vulnerabilities in upstream code; we cannot rotate tokens, restore data, or remediate other hosts' deployments.
+- Confirmación de recepción: en un plazo de 72 horas.
+- Evaluación inicial y estimación de gravedad: en un plazo de 7 días.
+- Plan de corrección o mitigación:
+  - Crítica: se buscará publicar una corrección o mitigación en un plazo de 7 a 14 días.
+  - Alta: se buscará resolverla en un plazo de 30 días.
+  - Media o baja: se atenderá en una versión futura y se comunicará en un plazo de 90 días.
+- Divulgación pública: se coordinará con quien reportó el problema y normalmente se publicará un aviso después de lanzar una corrección, o en un plazo máximo de 90 días si sigue sin resolverse (salvo que se solicite otra cosa).
 
-## Scope
-- In-scope: this repository's code, authentication flows, webhooks provided by this project, and the intended deployment artifacts (Dockerfiles, scripts).
-- Out-of-scope: third-party services (Discord itself, hosted DB providers), and instances you do not own without owner consent.
+## Reglas para pruebas seguras
 
-## Maintenance & Hardening advice for self-hosters (recommended defaults)
-- Use TLS for all exposed endpoints and webhooks (Let’s Encrypt is fine).
-- Do not expose Postgres to the public internet. Use an internal network, VPC, or SSH tunnels.
-- Run Postgres with authentication, strong passwords, and network restrictions.
-- Keep secrets out of the repository (use env vars, secret managers, or GitHub Secrets for CI).
-- Restrict the bot's Discord intents and permissions to the minimum required.
-- Enable automatic dependency updates (Dependabot) and security alerts.
-- Enable secret-scanning for your repo(s) and enable push protection if available.
-- Rotate bot tokens and API keys when suspected of compromise.
-- Regular backups for Postgres and test restores regularly.
-- Monitor logs and alert on suspicious activity (unexpected config changes, mass deletions).
+- Prueba únicamente servicios que te pertenezcan o para los que tengas autorización explícita.
+- No extraigas, destruyas ni modifiques datos de usuarios.
+- No intentes escalar privilegios para acceder a tokens de Discord, mensajes privados u otro contenido personal.
+- Proporciona una prueba de concepto mínima y segura que permita reproducir el problema. Oculta los datos sensibles (tokens e información personal).
+- Si la vulnerabilidad requiere pruebas intrusivas, contacta primero al equipo para acordar un plan.
 
-## Disclosure & Credits
-- We will credit researchers in release notes/advisories unless you request anonymity.
-- We may assign a CVE or coordinate with CERT/other bodies for high-severity issues.
+## Qué incluir en el reporte
 
-## Privacy & Telemetry
-- TitanBot does not phone home or collect usage data by default. (If you plan to add telemetry, it must be opt-in, documented, and transparent.)
-- Maintainers do not receive data from self-hosted instances. If you choose to enable any telemetry, document what is collected and how to opt out.
+- Componente afectado (por ejemplo, migración de base de datos, analizador de comandos u OAuth).
+- Pasos claros y mínimos para reproducir el problema.
+- Entorno: SHA del commit, etiqueta de versión, etiqueta de imagen Docker o versión.
+- Indica si el problema se observó en una instancia autoalojada y, de ser así, incluye su configuración sin secretos.
+- Prueba de concepto (script, solicitud HTTP, registros o capturas); elimina credenciales y secretos antes de compartirla.
+- Impacto (exposición de datos, escalada de privilegios, ejecución remota de código, etc.).
+- Mitigación sugerida, si la tienes.
+- Datos de contacto para seguimiento.
 
-## Contact
-- Preferred: GitHub Security Advisory for this repository
-- Ticket: https:
+## Incidentes en implementaciones autoalojadas
 
-Thank you for helping keep TitanBot safe.
+Si administras una instancia autoalojada de SnowBot y sufres un incidente de seguridad:
+- Cambia de inmediato cualquier secreto expuesto (token del bot, credenciales de la base de datos y claves de API).
+- Conserva una copia de los registros y la configuración para investigar; no compartas secretos.
+- Si necesitas ayuda del proyecto, abre un aviso privado de seguridad e incluye pasos de reproducción depurados y la versión o commit de SnowBot.
+- El equipo mantenedor solo puede corregir vulnerabilidades del código publicado; no puede cambiar tokens, recuperar datos ni solucionar problemas en otros servidores.
+
+## Alcance
+
+- **Incluido:** el código de este repositorio, los flujos de autenticación, los webhooks proporcionados por el proyecto y los artefactos de despliegue previstos (Dockerfiles y scripts).
+- **Fuera del alcance:** servicios de terceros (Discord, proveedores externos de bases de datos) e instancias que no te pertenecen y para las que no tienes autorización de su propietario.
+
+## Recomendaciones de seguridad para quienes autoalojan el bot
+
+- Usa TLS en todos los endpoints y webhooks expuestos (Let's Encrypt es una opción válida).
+- No expongas PostgreSQL directamente a internet. Usa una red interna, VPC o túneles SSH.
+- Configura autenticación, contraseñas robustas y restricciones de red en PostgreSQL.
+- No guardes secretos en el repositorio; utiliza variables de entorno, gestores de secretos o GitHub Secrets para CI.
+- Limita las intenciones y los permisos de Discord del bot a lo estrictamente necesario.
+- Activa las actualizaciones automáticas de dependencias (Dependabot) y las alertas de seguridad.
+- Activa el análisis de secretos y la protección de pushes si están disponibles.
+- Cambia los tokens del bot y las claves de API si sospechas que fueron comprometidos.
+- Haz copias de seguridad periódicas de PostgreSQL y prueba restaurarlas.
+- Supervisa los registros y genera alertas ante actividad sospechosa (cambios de configuración inesperados, eliminaciones masivas, etc.).
+
+## Divulgación y reconocimientos
+
+Se dará crédito a las personas investigadoras en las notas de versión o avisos de seguridad, salvo que soliciten permanecer en el anonimato. Para problemas graves, se podrá asignar un CVE o coordinar con CERT u otras entidades.
+
+## Privacidad y telemetría
+
+SnowBot no se conecta a servidores externos para reportar actividad ni recopila datos de uso de forma predeterminada. Si en el futuro se añade telemetría, deberá ser opcional, estar documentada y explicar claramente qué datos recopila y cómo desactivarla.
+
+## Contacto
+
+Utiliza preferentemente un aviso privado de seguridad de GitHub para este repositorio. Para otros asuntos, contacta al equipo mediante el servidor de soporte del proyecto.
+
+Gracias por ayudar a mantener SnowBot seguro.

@@ -5,11 +5,11 @@ import { InteractionHelper } from '../../utils/interactionHelper.js';
 export default {
     data: new SlashCommandBuilder()
     .setName("userinfo")
-    .setDescription("Get detailed information about a user")
+    .setDescription("Obtén información detallada de un usuario")
     .addUserOption((option) =>
       option
         .setName("target")
-        .setDescription("The user to inspect (defaults to you)"),
+        .setDescription("Usuario que quieres consultar (por defecto, tú)"),
     ),
 
   async execute(interaction) {
@@ -33,7 +33,7 @@ export default {
       .setThumbnail(user.displayAvatarURL({ size: 256 }))
       .addFields(
         { name: "ID", value: user.id, inline: true },
-        { name: "Bot", value: user.bot ? "Yes" : "No", inline: true },
+        { name: "Bot", value: user.bot ? "Sí" : "No", inline: true },
         {
           name: "Roles",
           value:
@@ -51,12 +51,12 @@ export default {
           inline: false,
         },
         {
-          name: "Joined Server",
+          name: "Se unió al servidor",
           value: joinedTimestamp ? `<t:${joinedTimestamp}:R>` : "Not in server",
           inline: false,
         },
         {
-          name: "Highest Role",
+          name: "Rol más alto",
           value: member?.roles?.highest?.name || "None",
           inline: true,
         },

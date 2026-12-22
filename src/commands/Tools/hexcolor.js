@@ -8,10 +8,10 @@ import { replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('hexcolor')
-        .setDescription('Generate a random hex color with preview')
+        .setDescription('Genera un color hexadecimal aleatorio con vista previa')
         .addStringOption(option =>
             option.setName('color')
-                .setDescription('Specific hex color (e.g., #FF5733 or FF5733)')
+                .setDescription('Color hexadecimal específico (por ejemplo, #FF5733 o FF5733)')
                 .setRequired(false)),
 
     async execute(interaction) {
@@ -53,7 +53,7 @@ export default {
                     `**Hex:** \`${hexColor}\`\n` +
                     `**RGB:** \`rgb(${r}, ${g}, ${b})\`\n` +
                     `**HSL:** \`${rgbToHsl(r, g, b)}\`\n` +
-                    `**Name:** ${colorName || 'Custom Color'}`
+                    `**Name:** ${colorName || 'Color personalizado'}`
                 )
                     .setColor(hexColor)
                     .setImage(colorPreviewUrl);
@@ -103,7 +103,7 @@ function getColorName(hex) {
         '#FF00FF': 'Magenta',
         '#00FFFF': 'Cyan',
         '#000000': 'Black',
-        '#FFFFFF': 'White',
+        '#FFFFFF': 'Blanco',
         '#808080': 'Gray',
         '#FFA500': 'Orange',
         '#800080': 'Purple',
@@ -111,7 +111,7 @@ function getColorName(hex) {
         '#FFC0CB': 'Pink',
         '#008000': 'Dark Green',
         '#000080': 'Navy',
-        '#FFD700': 'Gold',
+        '#FFD700': 'Dorado',
         '#C0C0C0': 'Silver',
         '#FF6347': 'Tomato',
         '#40E0D0': 'Turquoise',

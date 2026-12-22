@@ -13,7 +13,7 @@ export const getGuildConfig = wrapServiceBoundary(async function getGuildConfig(
 }, {
     service: 'guildConfigService',
     operation: 'getGuildConfig',
-    message: 'Failed to fetch guild configuration',
+    message: 'No se pudo obtener la configuración del servidor',
     userMessage: 'Failed to load server configuration. Please try again.',
 });
 
@@ -23,7 +23,7 @@ export const setGuildConfig = wrapServiceBoundary(async function setGuildConfig(
 }, {
     service: 'guildConfigService',
     operation: 'setGuildConfig',
-    message: 'Failed to save guild configuration',
+    message: 'No se pudo guardar la configuración del servidor',
     userMessage: 'Failed to save server configuration. Please try again.',
 });
 
@@ -35,7 +35,7 @@ export const updateGuildConfig = wrapServiceBoundary(async function updateGuildC
 }, {
     service: 'guildConfigService',
     operation: 'updateGuildConfig',
-    message: 'Failed to update guild configuration',
+    message: 'No se pudo actualizar la configuración del servidor',
     userMessage: 'Failed to update server configuration. Please try again.',
 });
 
@@ -45,7 +45,7 @@ export const getConfigValue = wrapServiceBoundary(async function getConfigValue(
 }, {
     service: 'guildConfigService',
     operation: 'getConfigValue',
-    message: 'Failed to read guild configuration value',
+    message: 'No se pudo leer el valor de configuración del servidor',
     userMessage: 'Failed to read a server setting. Please try again.',
 });
 
@@ -54,7 +54,7 @@ export const setConfigValue = wrapServiceBoundary(async function setConfigValue(
 }, {
     service: 'guildConfigService',
     operation: 'setConfigValue',
-    message: 'Failed to update guild configuration value',
+    message: 'No se pudo actualizar el valor de configuración del servidor',
     userMessage: 'Failed to update a server setting. Please try again.',
 });
 
@@ -79,7 +79,7 @@ export const patchGuildConfig = wrapServiceBoundary(async function patchGuildCon
 }, {
     service: 'guildConfigService',
     operation: 'patchGuildConfig',
-    message: 'Failed to patch guild configuration',
+    message: 'No se pudo aplicar el cambio a la configuración del servidor',
     userMessage: 'Failed to update server configuration. Please try again.',
 });
 

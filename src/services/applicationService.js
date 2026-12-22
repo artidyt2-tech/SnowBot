@@ -142,7 +142,7 @@ class ApplicationService {
                 throw createError(
                     'User already has pending application',
                     ErrorTypes.VALIDATION,
-                    'You already have a pending application. Please wait for it to be reviewed.',
+                    'Ya tienes una solicitud pendiente. Espera a que la revisen.',
                     { userId: data.userId, pendingAppId: pendingApp.id }
                 );
             }
@@ -349,7 +349,7 @@ class ApplicationService {
 
                 currentRoles.push({
                     roleId,
-                    name: name ? name.trim().substring(0, 50) : 'Application Role'
+                    name: name ? name.trim().substring(0, 50) : 'Rol de solicitud'
                 });
 
                 await saveApplicationRoles(client, guildId, currentRoles);
